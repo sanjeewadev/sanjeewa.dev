@@ -68,14 +68,14 @@ function BrowserBar({ url }) {
   );
 }
 
-function TerrainPreview() {
+function TerrainPreview({ loading = "lazy" } = {}) {
   return (
     <div className="template-site template-site-terrain" role="img" aria-label="Terrain Outdoor Co. homepage preview">
       <img
         className="template-terrain-photo"
         src="https://images.unsplash.com/photo-1783125127199-860da9744dcc?auto=format&fit=crop&w=1800&q=90"
         alt=""
-        loading="lazy"
+        loading={loading}
       />
       <div className="template-terrain-shade" aria-hidden="true" />
 
@@ -118,7 +118,7 @@ function TerrainPreview() {
   );
 }
 
-function ElaraPreview() {
+function ElaraPreview({ loading = "lazy" } = {}) {
   return (
     <div className="template-site template-site-elara" role="img" aria-label="Elara Vale makeup artist homepage preview">
       <header className="template-elara-header">
@@ -159,7 +159,7 @@ function ElaraPreview() {
           <img
             src="https://images.pexels.com/photos/39974656/pexels-photo-39974656.jpeg?auto=compress&cs=tinysrgb&w=1800"
             alt=""
-            loading="lazy"
+            loading={loading}
           />
           <figcaption>
             <span>Elara Vale</span>
@@ -193,36 +193,62 @@ function TemplatePreview({ project }) {
   );
 }
 
+function TemplatesHeroArt() {
+  return (
+    <div className="templates-hero-art" aria-hidden="true" inert>
+      {templates.slice(0, 2).reverse().map((project) => (
+        <div className="templates-hero-mockup" key={project.name}>
+          <BrowserBar url={project.liveUrl} />
+          <div className="template-preview-window">
+            {project.preview === "terrain" ? (
+              <TerrainPreview loading="eager" />
+            ) : (
+              <ElaraPreview loading="eager" />
+            )}
+          </div>
+        </div>
+      ))}
+      <span className="templates-hero-art-caption">Selected live website concepts</span>
+    </div>
+  );
+}
+
 export default function TemplatesPage() {
   return (
     <>
       <main className="templates-page">
         <header className="templates-hero">
           <div className="container templates-hero-grid">
-            <div className="templates-hero-copy scroll-fade-up">
-              <p className="section-kicker text-dark-muted">WEBSITE TEMPLATES</p>
+            <div className="templates-hero-copy">
+              <p className="section-kicker">THE WEBSITE TEMPLATE COLLECTION</p>
               <h1>
-                A starting point that already feels{" "}
-                <span className="editorial-accent text-editorial-ink">considered.</span>
+                A head start on your next{" "}
+                <span className="editorial-accent">great website.</span>
               </h1>
-            </div>
-
-            <div className="templates-hero-aside scroll-fade-up delay-150">
-              <p>
-                A growing collection of polished live website concepts for different
-                industries. Choose a direction you like, then adapt the brand, content,
-                pages, and functionality around the real business.
+              <p className="templates-hero-description">
+                Explore professionally designed, working website concepts. Choose a
+                direction you love, then make it your own with a design, content,
+                and functionality tailored to your business.
               </p>
+              <div className="templates-hero-actions">
+                <a className="btn-brand" href="#templates-collection">
+                  Explore Templates <span aria-hidden="true">↓</span>
+                </a>
+                <Link className="templates-hero-secondary" href="/contact">
+                  Discuss Your Website <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
               <div className="templates-hero-note">
                 <span>Live demos</span>
                 <span>Responsive builds</span>
-                <span>Customisable scope</span>
+                <span>Customisable design</span>
               </div>
             </div>
+            <TemplatesHeroArt />
           </div>
         </header>
 
-        <section className="templates-gallery" aria-labelledby="templates-gallery-title">
+        <section className="templates-gallery" id="templates-collection" aria-labelledby="templates-gallery-title">
           <div className="container">
             <div className="templates-gallery-heading">
               <div>
