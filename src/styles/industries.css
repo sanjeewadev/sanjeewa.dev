@@ -1,0 +1,23 @@
+/* Shared industry and service route foundations. */
+.industry-page { padding-top: 130px; padding-bottom: 70px; }
+.industry-intro { padding-bottom: clamp(36px, 5vw, 70px); }
+.industry-kicker { color: var(--accent-brand); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.industry-intro h1 { max-width: 950px; margin-top: 16px; font-size: clamp(40px, 6vw, 80px); line-height: 1.05; letter-spacing: -.05em; }
+.industry-intro > p:not(.industry-kicker), .industry-other > p { max-width: 700px; margin-top: 20px; color: var(--text-dark-muted); font-size: 16px; line-height: 1.75; }
+.industry-intro > .btn-brand, .industry-other > .btn-brand { margin-top: 24px; }
+.industry-intro > .industry-link { margin-bottom: 22px; }
+.industry-directory { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.industry-directory-card { min-width: 0; padding: clamp(22px,3vw,36px); border: 1px solid var(--accent-line-dark); border-radius: 16px; background: var(--bg-pure-white); display: flex; flex-direction: column; gap: 14px; }
+.industry-directory-card h2, .industry-directory-card h3 { font-size: clamp(22px,2.1vw,30px); line-height: 1.2; }
+.industry-directory-card p:not(.industry-kicker) { color: var(--text-dark-muted); line-height: 1.65; }
+.industry-link { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--accent-brand); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.industry-directory-card .industry-link:first-of-type { margin-top: auto; }
+.industry-other { padding-top: 44px; padding-bottom: 44px; }
+.industry-other h2 { font-size: clamp(30px,4vw,48px); line-height: 1.12; }
+.industry-other .industry-directory { margin-top: 24px; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); }
+.industry-other > .industry-link { display: flex; margin-top: 20px; }
+.industry-capabilities { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; list-style: none; margin-top: 24px; }
+.industry-capabilities li { padding: 18px; border: 1px solid var(--accent-line-dark); border-radius: 12px; background: var(--bg-pure-white); font-weight: 600; }
+.industry-page :focus-visible { outline: 2px solid var(--accent-brand); outline-offset: 4px; }
+@media (max-width: 900px) { .industry-directory { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 620px) { .industry-page { padding-top: 110px; } .industry-directory,.industry-capabilities { grid-template-columns: 1fr; } }
