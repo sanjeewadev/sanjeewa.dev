@@ -11,7 +11,7 @@ export default function ContactInteractions() {
     const form = document.getElementById("contactForm");
     if (!form) return () => copyCleanups.forEach((fn) => fn());
     const nameInput = document.getElementById("name"), emailInput = document.getElementById("email"), serviceInput = document.getElementById("service"), countryInput = document.getElementById("country"), messageInput = document.getElementById("message");
-    const { service, message } = resolveInquiry(window.location.search);
+    const { service, message } = resolveInquiry(new URLSearchParams(window.location.search));
     if (serviceInput && !serviceInput.value && service) serviceInput.value = service;
     if (messageInput && !messageInput.value.trim() && message) messageInput.value = message + "\n\n";
     const validName = () => nameInput.value.trim().length >= 2;
