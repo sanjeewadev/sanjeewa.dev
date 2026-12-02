@@ -1,14 +1,19 @@
 import "@/styles/home.css";
 import ScrollReveal from "@/components/ScrollReveal";
-import HomeInteractions from "@/components/HomeInteractions";
+import Image from "next/image";
+import Link from "next/link";
+import { industries, getIndustryTemplates } from "@/data/industries";
+import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePreview";
+import "@/styles/templates.css";
+import "@/styles/home-journey.css";
 import FaqInteractions from "@/components/FaqInteractions";
 
 export const metadata = {
-  title: "Website Development & Maintenance | Sanjeewa.dev",
-  description: "Professional custom websites and practical monthly website care for service businesses, creative professionals, and growing brands.",
+  title: "Website Development & Ongoing Care | Sanjeewa.dev",
+  description: "Professional websites, easy content management and ongoing technical care for service businesses, creative professionals and growing brands.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Website Development & Maintenance | Sanjeewa.dev", description: "Professional custom websites and practical monthly website care for service businesses, creative professionals, and growing brands.", url: "/", type: "website", images: [{ url: "/og-image.png", alt: "Sanjeewa - Premium Web Development and Custom Website Design" }] },
-  twitter: { card: "summary_large_image", title: "Website Development & Maintenance | Sanjeewa.dev", description: "Professional custom websites and practical monthly website care for service businesses, creative professionals, and growing brands.", images: ["/og-image.png"] },
+  openGraph: { title: "Website Development & Ongoing Care | Sanjeewa.dev", description: "Professional websites, easy content management and ongoing technical care for service businesses, creative professionals and growing brands.", url: "/", type: "website", images: [{ url: "/og-image.png", alt: "Sanjeewa - Premium Web Development and Custom Website Design" }] },
+  twitter: { card: "summary_large_image", title: "Website Development & Ongoing Care | Sanjeewa.dev", description: "Professional websites, easy content management and ongoing technical care for service businesses, creative professionals and growing brands.", images: ["/og-image.png"] },
 };
 
 const schemaData = {
@@ -80,116 +85,106 @@ export default function Home() {
       <main className="hybrid-site">
               
       
-              <section className="hero-split-modern">
-                  <div className="container hero-split-grid">
-                      
-                      
-                      <div className="hero-split-content scroll-fade-up">
-                          <p className="hero-kicker">Freelance Web Developer</p>
-                          <h1 className="hero-title-split">A professional website that makes your business easier to trust—and easier to contact.</h1>
-                          
-                          <h2 className="hero-subtitle-split text-dark-muted">
-                              Thoughtful websites for <br />
-                              <span className="dynamic-word-wrapper">
-                                  <span className="dynamic-word text-brand editorial-accent">Service Businesses.</span><span className="type-cursor">|</span>
-                              </span>
-                          </h2>
-                          
-                          <p className="hero-description-split text-dark-muted">
-                              I design and build fast, polished websites for service businesses and creative professionals—with clear pricing, straightforward communication, and no technical headache.
-                          </p>
-                          
-                          <div className="hero-actions-split">
-                              <a href="/contact" className="btn-brand">Tell Me About Your Website</a>
-                              <a href="/#work" className="btn-text-link text-dark-main ml-24">View My Work ↗</a>
+              <section className="hero-split-modern journey-hero" aria-labelledby="home-title">
+          <div className="container hero-split-grid">
+            <div className="hero-split-content">
+              <p className="hero-kicker">INDEPENDENT WEB DEVELOPER · WORKING WORLDWIDE</p>
+              <h1 id="home-title" className="hero-title-split">
+                Professional websites built around <span className="editorial-accent">your business.</span>
+              </h1>
+              <p className="hero-description-split text-dark-muted">
+                I design, develop and launch websites that help businesses earn trust and make it easier for customers to get in touch. With easy content management and ongoing technical care when you need it.
+              </p>
+              <div className="hero-actions-split">
+                <Link href="/contact" className="btn-brand">Discuss Your Website <span aria-hidden="true">↗</span></Link>
+                <Link href="/industries" className="journey-secondary">Explore Industries <span aria-hidden="true">→</span></Link>
+              </div>
+              <p className="hero-service-note text-dark-muted">Already have a website? <a href="/#maintenance">Explore ongoing care →</a></p>
+            </div>
+            <figure className="journey-hero-visual">
+              <div className="journey-hero-image">
+                <Image src="/assets/hero/premium-website-design-for-creative-studios.webp" alt="Editorial presentation of professional website design" fill sizes="(max-width: 900px) 90vw, 45vw" loading="eager" fetchPriority="high" />
+              </div>
+              <figcaption><span>DESIGN / DEVELOPMENT / CARE</span><span>Built with purpose.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <div className="light-canvas">
+          <section id="services" className="container section-expertise journey-section" aria-labelledby="services-title">
+            <div className="journey-heading">
+              <div>
+                <p className="section-kicker text-dark-muted">01 // SERVICES</p>
+                <h2 id="services-title">From your first website to <span className="editorial-accent">ongoing care.</span></h2>
+              </div>
+              <p>One independent developer, three ways to help. Choose what your business needs now.</p>
+            </div>
+            <div className="service-pillars journey-services">
+              {[
+                { number: "01", label: "Build your website", title: "Website Development", copy: "A custom, responsive website shaped around your brand, customers and business goals.", features: ["Professional design", "Mobile-friendly pages", "Technical SEO"], href: "/#packages", action: "Explore website development", kind: "development" },
+                { number: "02", label: "Update your content", title: "Website Management", copy: "An easy-to-use content dashboard, tailored to your website when your project needs it.", features: ["Edit pages and services", "Manage images", "Publish content"], href: "/website-management", action: "Explore content management", kind: "management" },
+                { number: "03", label: "Keep it running", title: "Website Maintenance", copy: "Ongoing technical support for your new or existing website so you can focus on your business.", features: ["Health checks", "Small updates", "Technical support"], href: "/#maintenance", action: "Explore maintenance plans", kind: "maintenance" },
+              ].map((service) => (
+                <article className={`service-pillar journey-service-card journey-service-${service.kind}`} key={service.number}>
+                  <div className="journey-card-top"><span>{service.label}</span><span aria-hidden="true">{service.number}</span></div>
+                  <h3>{service.title}</h3>
+                  <p className="service-pillar-description">{service.copy}</p>
+                  <ul className="journey-service-features">{service.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                  <Link href={service.href} className="journey-link">{service.action} <span aria-hidden="true">↗</span></Link>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="journey-industries" aria-labelledby="home-industries-title">
+            <div className="container journey-section">
+              <div className="journey-heading">
+                <div>
+                  <p className="section-kicker">02 // INDUSTRIES I SERVE</p>
+                  <h2 id="home-industries-title">Your industry. <span className="editorial-accent">Your kind of website.</span></h2>
+                </div>
+                <p>Different businesses need different things from their website. Explore a direction built around yours.</p>
+              </div>
+              <div className="journey-industry-grid">
+                {industries.map((industry) => {
+                  const example = getIndustryTemplates(industry.slug)[0];
+                  return (
+                    <Link className={`journey-industry-card journey-industry-${industry.tone}`} href={`/industries/${industry.slug}`} key={industry.slug}>
+                      <div className="journey-industry-visual" aria-hidden="true">
+                        {example ? (
+                          <div className="journey-industry-browser templates-hero-mockup">
+                            <BrowserBar url={example.liveUrl} />
+                            <div className="template-preview-window"><WebsitePreview project={example} /></div>
                           </div>
-                          <p className="hero-service-note text-dark-muted">
-                              Already have a website? <a href="/#maintenance">I can look after it each month →</a>
-                          </p>
-                      </div>
-      
-                      
-                      <div className="hero-split-visual scroll-fade-up delay-150">
-                          <div className="visual-frame">
-                              <img src="/assets/hero/premium-website-design-for-creative-studios.webp" alt="Custom website design for creative studios" className="hero-slide active" loading="eager" />
-                              <img src="/assets/hero/high-performance-photography-portfolio-website.webp" alt="High-converting website design for small businesses" className="hero-slide" loading="lazy" />
-                              <img src="/assets/hero/custom-event-booking-website-development.webp" alt="Automated event booking website layout" className="hero-slide" loading="lazy" />
-                              <div className="visual-overlay"></div>
+                        ) : (
+                          <div className="journey-clinical-art">
+                            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 19C37 9 19 17 19 34c0 11 8 19 12 33 4 13 7 18 13 15 4-2 3-21 6-21s2 19 6 21c6 3 9-2 13-15 4-14 12-22 12-33 0-17-18-25-31-15Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/><path d="M42 25c6 4 10 4 16 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+                            <span>Dental website development</span>
                           </div>
+                        )}
                       </div>
-      
-                  </div>
-              </section>
-      
-              
-              <div className="light-canvas">
-      
-                  
-                  <section className="container section-philosophy text-center">
-                      <p className="section-kicker text-dark-muted">THE STANDARD</p>
-                      <h2 className="scroll-fade-up philosophy-title">
-                          A good website should feel like your business at its best. It should build trust quickly, make what you offer easy to understand, and give the right people a <strong className="text-brand">clear next step</strong>. I combine clear design, fast performance, and a simple customer journey so your website looks professional and makes it easy for people to understand what you offer and contact you.
-                      </h2>
-                  </section>
-      
-                  
-                  <section id="services" className="container section-expertise">
+                      <div className="journey-industry-copy">
+                        <span className="journey-industry-note">{example ? "Live website concept available" : "Custom website development"}</span>
+                        <h3>{industry.name}</h3>
+                        <p>{industry.summary}</p>
+                        <span className="journey-link">Explore solutions <span aria-hidden="true">↗</span></span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="journey-industry-bottom">
+                <p>Not in one of these industries? I also build fully custom websites for other businesses.</p>
+                <Link href="/industries" className="journey-link">View all industries <span aria-hidden="true">→</span></Link>
+              </div>
+            </div>
+          </section>
+
+          <section id="work" className="container section-work">
                       <div className="section-label-block">
-                          <p className="section-kicker text-dark-muted">01 // MY SERVICES</p>
-                          <h2 className="scroll-fade-up">Website development first.<br /><span className="editorial-accent text-editorial-ink">Ongoing care when you need it.</span></h2>
-                          <p className="section-intro text-dark-muted scroll-fade-up delay-100">
-                              My main service is building websites from the ground up around your brand, audience, and goals. I also offer monthly care for businesses that want the technical side handled after launch—or already have a website that needs attention.
-                          </p>
-                      </div>
-
-                      <div className="service-pillars">
-                          <article className="service-pillar service-pillar-primary scroll-fade-up delay-0">
-                              <div className="service-pillar-top">
-                                  <span className="service-badge">PRIMARY SERVICE</span>
-                                  <span className="service-number">01</span>
-                              </div>
-                              <h3>Website Development</h3>
-                              <p className="service-pillar-description">
-                                  A polished custom website shaped around your brand, audience, and goals. Clear enough to feel effortless, distinctive enough to feel like your business—not a generic template.
-                              </p>
-                              <div className="service-feature-list">
-                                  <span>Custom Design</span>
-                                  <span>Responsive Development</span>
-                                  <span>Technical SEO</span>
-                                  <span>Performance Optimization</span>
-                                  <span>Business & Portfolio Sites</span>
-                                  <span>Commerce & Booking Solutions</span>
-                              </div>
-                              <a href="/#packages" className="btn-brand">View Website Packages</a>
-                          </article>
-
-                          <article className="service-pillar service-pillar-maintenance scroll-fade-up delay-150">
-                              <div className="service-pillar-top">
-                                  <span className="service-badge service-badge-muted">MONTHLY SERVICE</span>
-                                  <span className="service-number">02</span>
-                              </div>
-                              <h3>Website Maintenance</h3>
-                              <p className="service-pillar-description">
-                                  You run your business. I’ll look after the website—small updates, checks, fixes, and ongoing technical support without the stress of handling the technical side yourself.
-                              </p>
-                              <div className="service-feature-list">
-                                  <span>Website Health Checks</span>
-                                  <span>Small Content Updates</span>
-                                  <span>Bug Fixes</span>
-                                  <span>Performance Checks</span>
-                                  <span>Security & Update Checks</span>
-                                  <span>Ongoing Technical Support</span>
-                              </div>
-                              <a href="/#maintenance" className="btn-text-link text-brand">View Maintenance Plans →</a>
-                          </article>
-                      </div>
-                  </section>
-
-                  
-                  <section id="work" className="container section-work">
-                      <div className="section-label-block">
-                          <p className="section-kicker text-dark-muted">02 // CLIENT WORK</p>
+                          <p className="section-kicker text-dark-muted">03 // REAL CLIENT WORK</p>
                           <h2 className="scroll-fade-up">Selected Client <span className="text-brand">Work</span></h2>
+                          <p className="section-intro text-dark-muted">Real projects for real clients. Explore the work and the business needs behind each website.</p>
                       </div>
       
                       <div className="work-grid">
@@ -230,9 +225,47 @@ export default function Home() {
 </section>
                   
                   
-                  <section id="packages" className="container section-pricing">
+                  <section className="container journey-section journey-management" aria-labelledby="home-management-title">
+            <div className="journey-management-panel">
+              <div>
+                <p className="section-kicker">04 // CONTENT MANAGEMENT</p>
+                <h2 id="home-management-title">Your website. <span className="editorial-accent">Your content.</span></h2>
+                <p>When your website needs regular updates, I can include a content management dashboard built around the pages, services and media you actually need to edit.</p>
+                <Link href="/website-management" className="btn-brand">Explore Website Management <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="journey-management-capabilities">
+                <p>WHAT YOU COULD MANAGE</p>
+                {["Pages and business information", "Services and portfolios", "Images and media", "Articles and SEO content"].map((item) => (
+                  <div key={item}><span aria-hidden="true">✓</span>{item}</div>
+                ))}
+                <small>Available features depend on your project scope.</small>
+              </div>
+            </div>
+          </section>
+
+          <section className="container journey-section journey-process" aria-labelledby="home-process-title">
+            <div className="journey-heading">
+              <div>
+                <p className="section-kicker text-dark-muted">05 // HOW IT WORKS</p>
+                <h2 id="home-process-title">A clear path <span className="editorial-accent">from idea to launch.</span></h2>
+              </div>
+              <p>No technical brief needed. I explain the important decisions and keep you involved throughout the project.</p>
+            </div>
+            <ol className="journey-process-grid">
+              {[
+                ["01", "Discuss your needs", "Tell me about your business, audience and what the website should do."],
+                ["02", "Agree on a direction", "Choose a design direction or a custom approach, and agree on scope and pricing."],
+                ["03", "Design and develop", "I build the website, share progress and refine it with your feedback."],
+                ["04", "Launch and support", "Test the website, configure hosting and your domain, and discuss ongoing care."],
+              ].map(([number, title, copy]) => (
+                <li key={number}><span aria-hidden="true">{number}</span><h3>{title}</h3><p>{copy}</p></li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="packages" className="container section-pricing">
                       <div className="section-label-block centered mb-64">
-                          <p className="section-kicker text-dark-muted">03 // WEBSITE DEVELOPMENT</p>
+                          <p className="section-kicker text-dark-muted">06 // WEBSITE DEVELOPMENT</p>
                           <h2 className="scroll-fade-up">Choose the right website<br /><span className="text-brand">for your business.</span></h2>
                           <p className="section-intro text-dark-muted scroll-fade-up delay-100">
                               Clear starting points for different stages of business. We’ll choose the right level based on what you actually need—without unnecessary complexity or surprise development fees.
@@ -307,7 +340,7 @@ export default function Home() {
                       <div className="container maintenance-inner">
                       <div className="maintenance-heading">
                           <div>
-                              <p className="section-kicker text-dark-muted">04 // WEBSITE MAINTENANCE</p>
+                              <p className="section-kicker text-dark-muted">07 // WEBSITE MAINTENANCE</p>
                               <h2 className="scroll-fade-up">Keep your website<br /><span className="text-brand editorial-accent">healthy after launch.</span></h2>
                           </div>
                           <p className="maintenance-heading-copy text-dark-muted scroll-fade-up delay-100">
@@ -405,7 +438,7 @@ export default function Home() {
                   
                   <section className="container section-google-reviews">
                       <div className="section-label-block reviews-heading">
-                          <p className="section-kicker text-dark-muted">05 // CLIENT TRUST</p>
+                          <p className="section-kicker text-dark-muted">08 // CLIENT TRUST</p>
                           <h2 className="scroll-fade-up">Verified <span className="text-brand">Google Reviews</span></h2>
                           <p className="section-intro text-dark-muted scroll-fade-up delay-100">
                               Feedback from clients who trusted me with their business online.
@@ -413,9 +446,7 @@ export default function Home() {
                       </div>
       
                       <div className="reviews-carousel-container scroll-fade-up delay-150">
-                          <button className="slider-arrow prev-arrow" aria-label="Previous review" type="button">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                          </button>
+                          
       
                           <div className="reviews-slider-wrapper">
                               <div className="reviews-track" id="reviewsTrack">
@@ -456,15 +487,10 @@ export default function Home() {
                               </div>
                           </div>
       
-                          <button className="slider-arrow next-arrow" aria-label="Next review" type="button">
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                          </button>
+                          
                       </div>
       
-                      <div className="review-dots" aria-label="Review navigation">
-                          <button className="review-dot active" type="button" aria-label="Show review 1" data-review-index="0"></button>
-                          <button className="review-dot" type="button" aria-label="Show review 2" data-review-index="1"></button>
-                      </div>
+                      
       
                       <div className="review-trust-line scroll-fade-up delay-300">
                           <span className="review-trust-stars">★★★★★</span>
@@ -481,7 +507,7 @@ export default function Home() {
                           
                           <div className="about-content">
                               <div className="about-header">
-                                  <p className="section-kicker text-dark-muted">06 // YOUR DEVELOPER</p>
+                                  <p className="section-kicker text-dark-muted">09 // YOUR DEVELOPER</p>
                                   <h2 className="scroll-fade-up delay-150 about-title">The partner <br /><span className="editorial-accent text-editorial-ink">behind your growth.</span></h2>
                               </div>
                               <div className="about-text scroll-fade-up delay-300">
@@ -491,7 +517,7 @@ export default function Home() {
 
                                   <div className="best-fit-block">
                                       <span className="credential-label">Who I work best with</span>
-                                      <p>Service businesses and creative brands—photographers, beauty & wellness businesses, consultants, coaches, studios, personal brands, boutique teams, and women-led businesses that care about a polished client experience.</p>
+                                      <p>Service businesses and creative professionals, including landscaping companies, makeup artists and dental practices. I also work with other businesses that need a professional, customer-focused website.</p>
                                   </div>
 
                                   <div className="about-credentials" aria-label="Developer highlights">
@@ -508,7 +534,7 @@ export default function Home() {
                   
                   <section id="faq" className="container section-faq">
                       <div className="section-label-block centered mb-64">
-                          <p className="section-kicker text-dark-muted">07 // PROJECT DETAILS</p>
+                          <p className="section-kicker text-dark-muted">10 // PROJECT DETAILS</p>
                           <h2 className="scroll-fade-up">Common <span className="text-brand">Questions.</span></h2>
                       </div>
       
@@ -616,10 +642,10 @@ export default function Home() {
                   
                   <section className="container section-final-cta scroll-fade-up">
                       <div className="final-cta-content">
-                          <h2 className="final-cta-title">Have a website idea—or a site that needs <span className="editorial-accent text-editorial-ink">a little more care?</span></h2>
-                          <p className="final-cta-text">Tell me what you are building, changing, or struggling with. You do not need a technical brief—just tell me what you want your business and website to do better.</p>
+                          <h2 className="final-cta-title">Ready for a website that <span className="editorial-accent text-editorial-ink">works for your business?</span></h2>
+                          <p className="final-cta-text">Tell me what your business needs. Whether it is a new website, an existing site that needs care, or a design direction you have seen here, we can work out the right next step.</p>
                           <div className="final-cta-actions">
-                              <a href="/contact" className="btn-brand">Contact Me</a>
+                              <a href="/contact" className="btn-brand">Discuss Your Website</a>
                               <a href="/#maintenance" className="btn-text-link text-dark-main">View Maintenance Plans →</a>
                           </div>
                       </div>
@@ -629,7 +655,6 @@ export default function Home() {
       
           </main>
       <ScrollReveal />
-      <HomeInteractions />
       <FaqInteractions />
     </>
   );
