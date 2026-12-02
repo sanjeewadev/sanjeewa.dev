@@ -3,6 +3,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { industries, getIndustryTemplates } from "@/data/industries";
+import { websitePackages, pricingAnswer } from "@/data/websitePackages";
 import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePreview";
 import "@/styles/templates.css";
 import "@/styles/home-journey.css";
@@ -36,7 +37,7 @@ const schemaData = {
       "url": "https://sanjeewa.dev",
       "name": "Sanjeewa Dev",
       "description": "Professional custom website development and ongoing website care for service businesses, creative professionals, and growing brands",
-      "priceRange": "$"
+      "priceRange": "Project-based pricing; optional monthly maintenance"
     },
     {
       "@type": "FAQPage",
@@ -46,7 +47,7 @@ const schemaData = {
           "name": "How much does a custom small business website cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Website projects start at $199 for a simple professional website, $299 for a business website with more flexibility, and $399 for a more custom build."
+            "text": pricingAnswer
           }
         },
         {
@@ -263,80 +264,30 @@ export default function Home() {
             </ol>
           </section>
 
-          <section id="packages" className="container section-pricing">
-                      <div className="section-label-block centered mb-64">
-                          <p className="section-kicker text-dark-muted">06 // WEBSITE DEVELOPMENT</p>
-                          <h2 className="scroll-fade-up">Choose the right website<br /><span className="text-brand">for your business.</span></h2>
-                          <p className="section-intro text-dark-muted scroll-fade-up delay-100">
-                              Clear starting points for different stages of business. We’ll choose the right level based on what you actually need—without unnecessary complexity or surprise development fees.
-                          </p>
-                      </div>
+          <section id="packages" className="container section-pricing journey-pricing" aria-labelledby="website-pricing-title">
+            <div className="journey-heading">
+              <div><p className="section-kicker text-dark-muted">06 // WEBSITE INVESTMENT</p><h2 id="website-pricing-title">A clear investment. <span className="editorial-accent">A website of your own.</span></h2></div>
+              <p>Choose the right starting point for your business. These are starting prices in USD, not fixed quotes. We agree on the exact pages, features, content and project cost before development.</p>
+            </div>
+            <div className="pricing-grid">
+              {websitePackages.map((item) => (
+                <article className={`pricing-card journey-price-card${item.featured ? " highlight-blue" : ""}`} key={item.id}>
+                  {item.featured && <div className="popular-badge">WITH CONTENT MANAGEMENT</div>}
+                  <h3 className="package-name">{item.name}</h3>
+                  <div className="price-block"><span className="price-label">Starting at · USD</span><div className={`price-amount${item.featured ? " text-brand" : ""}`}>{item.price}</div></div>
+                  <p className="package-desc">{item.summary}</p>
+                  <ul className="package-features">{item.features.map((feature) => <li key={feature}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>{feature}</li>)}</ul>
+                  <Link href={{ pathname: "/contact", query: { service: "development", package: item.id }, hash: "contactForm" }} className={`package-cta${item.featured ? " package-cta-primary" : ""}`}>Discuss This Project <span aria-hidden="true">↗</span></Link>
+                </article>
+              ))}
+            </div>
+            <div className="journey-price-notes">
+              <p><strong>Included in your agreed project:</strong> design, development, launch and handover. A content management dashboard is included when specified in the agreed scope.</p>
+              <p><strong>Separate costs:</strong> domain registration, hosting, databases, media storage, third-party services and optional ongoing maintenance. Free hosting may be suitable for some sites, but usage limits and production requirements vary.</p>
+            </div>
+          </section>
 
-                      <div className="pricing-grid">
-                          <div className="pricing-card scroll-fade-up delay-0">
-                              <h3 className="package-name">Starter Website</h3>
-                              <div className="price-block">
-                                  <span className="price-label">Starting at</span>
-                                  <div className="price-amount">$199</div>
-                              </div>
-                              <p className="package-desc">
-                                  <strong>For a simple portfolio or service business website.</strong><br /><br />
-                                  A fast, professional website for businesses that need a strong online presence without a content dashboard.
-                              </p>
-                              <hr className="card-divider" />
-                              <ul className="package-features">
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Fast-loading experience</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Responsive mobile experience</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Technical SEO foundation</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Clean custom build</li>
-                              </ul>
-                              <a href="/contact" className="package-cta">Ask About Starter Website →</a>
-                          </div>
-
-                          <div className="pricing-card highlight-blue scroll-fade-up delay-150">
-                              <div className="popular-badge">MOST POPULAR</div>
-                              <h3 className="package-name">Business Website</h3>
-                              <div className="price-block">
-                                  <span className="price-label">Starting at</span>
-                                  <div className="price-amount text-brand">$299</div>
-                              </div>
-                              <p className="package-desc">
-                                  <strong>For growing businesses that need more flexibility.</strong><br /><br />
-                                  Ideal for editable content, bookings, online payments, and a stronger foundation as your business grows.
-                              </p>
-                              <hr className="card-divider" />
-                              <ul className="package-features">
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Easy content management</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Commerce / booking options</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Strong SEO foundation</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Secure payment gateways</li>
-                              </ul>
-                              <a href="/contact" className="package-cta package-cta-primary">Ask About Business Website →</a>
-                          </div>
-
-                          <div className="pricing-card scroll-fade-up delay-300">
-                              <h3 className="package-name">Custom Website</h3>
-                              <div className="price-block">
-                                  <span className="price-label">Starting at</span>
-                                  <div className="price-amount">$399</div>
-                              </div>
-                              <p className="package-desc">
-                                  <strong>For businesses that need something more tailored.</strong><br /><br />
-                                  A more custom build for larger websites, distinctive design, or functionality shaped around a specific business workflow.
-                              </p>
-                              <hr className="card-divider" />
-                              <ul className="package-features">
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Tailored security setup</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Fully custom design</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced performance optimization</li>
-                                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom admin experience</li>
-                              </ul>
-                              <a href="/contact" className="package-cta">Ask About Custom Website →</a>
-                          </div>
-                      </div>
-                  </section>
-
-                  <section id="maintenance" className="section-maintenance">
+          <section id="maintenance" className="section-maintenance">
                       <div className="container maintenance-inner">
                       <div className="maintenance-heading">
                           <div>
@@ -344,7 +295,7 @@ export default function Home() {
                               <h2 className="scroll-fade-up">Keep your website<br /><span className="text-brand editorial-accent">healthy after launch.</span></h2>
                           </div>
                           <p className="maintenance-heading-copy text-dark-muted scroll-fade-up delay-100">
-                              You run the business; I’ll handle the routine website care. Plans cover practical checks, updates, small edits, and technical support on your existing hosting. I can also maintain websites I did not originally build.
+                              Optional ongoing technical care, separate from your website project and content management dashboard. Plans cover agreed checks, updates, small edits and technical support. I can also maintain existing websites after a technical review.
                           </p>
                       </div>
 
@@ -367,7 +318,7 @@ export default function Home() {
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 1 small edit / month (~15 mins)</li>
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Email support</li>
                               </ul>
-                              <a href="/contact" className="package-cta">Ask About Essential Care →</a>
+                              <a href="/contact?service=maintenance&care=essential#contactForm" className="package-cta">Ask About Essential Care →</a>
                           </div>
 
                           <div className="pricing-card maintenance-card highlight-blue scroll-fade-up delay-150">
@@ -390,7 +341,7 @@ export default function Home() {
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 3 small edits / month (~30–45 mins)</li>
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority support</li>
                               </ul>
-                              <a href="/contact" className="package-cta package-cta-primary">Ask About Business Care →</a>
+                              <a href="/contact?service=maintenance&care=business#contactForm" className="package-cta package-cta-primary">Ask About Business Care →</a>
                           </div>
 
                           <div className="pricing-card maintenance-card scroll-fade-up delay-300">
@@ -412,7 +363,7 @@ export default function Home() {
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 1 hour design/dev improvements</li>
                                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ~1.5 hrs total hands-on work / month</li>
                               </ul>
-                              <a href="/contact" className="package-cta">Ask About Premium Care →</a>
+                              <a href="/contact?service=maintenance&care=premium#contactForm" className="package-cta">Ask About Premium Care →</a>
                           </div>
                       </div>
 
@@ -430,7 +381,7 @@ export default function Home() {
                                   <strong>Hosting & domains:</strong> You pay your hosting and domain providers directly, so you keep 100% ownership and control of those accounts. My care plans cover hands-on technical management, monitoring, updates, and content edits on your existing hosting.
                               </p>
                           </div>
-                          <a href="/contact" className="btn-brand">Ask About Maintenance</a>
+                          <a href="/contact?service=maintenance#contactForm" className="btn-brand">Ask About Maintenance</a>
                       </div>
                       </div>
                   </section>
@@ -548,7 +499,7 @@ export default function Home() {
                                   </div>
                               </button>
                               <div className="faq-answer">
-                                  <p>Website projects start at $199 for a simple professional website, $299 for a business website with more flexibility, and $399 for a more custom build. I keep the pricing clear, and any extra work is discussed before it is added.</p>
+                                  <p>{pricingAnswer}</p>
                               </div>
                           </div>
       
@@ -572,7 +523,7 @@ export default function Home() {
                                   </div>
                               </button>
                               <div className="faq-answer">
-                                  <p>Most standard business websites are launched within 7 to 14 days. I work in focused stages, share progress clearly, and keep feedback simple so you always know what is happening and what comes next.</p>
+                                  <p>The timeline depends on the scope, content, integrations and feedback. We agree on the milestones before development, and I share progress throughout the project.</p>
                               </div>
                           </div>
       
