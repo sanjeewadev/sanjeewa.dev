@@ -15,8 +15,7 @@ const carePlans = new Map([
 
 // Do not reflect arbitrary query values into the form. More specific
 // catalog selections take priority over generic service selections.
-export function resolveInquiry(search) {
-  const query = new URLSearchParams(search);
+export function resolveInquiry(query) {
   const template = findTemplate(query.get("template"));
   const industry = findIndustry(template?.industrySlug || query.get("industry"));
   const websitePackage = findWebsitePackage(query.get("package"));
