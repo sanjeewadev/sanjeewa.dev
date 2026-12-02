@@ -1,4 +1,4 @@
-import { templates } from "./templates";
+import { templates } from "./templates.js";
 
 // Stable slugs are public URLs. Keep these unchanged when updating display copy.
 export const industries = [
