@@ -6,6 +6,7 @@ export const templates = [
     id: "terrain-outdoor-co",
     name: "Terrain Outdoor Co.",
     industry: "Home & outdoor services",
+    industrySlug: "landscaping",
     category: "Landscaping · Outdoor Services",
     description:
       "A premium multi-page website direction for landscaping, hardscaping, pool care, and outdoor-living businesses.",
@@ -19,6 +20,7 @@ export const templates = [
     id: "elara-vale",
     name: "Elara Vale",
     industry: "Beauty & creative",
+    industrySlug: "beauty",
     category: "Makeup Artistry · Bridal & Editorial",
     description:
       "An editorial portfolio and service website with CMS-managed work, services, journal content, enquiries, and a refined beauty-led presentation.",
