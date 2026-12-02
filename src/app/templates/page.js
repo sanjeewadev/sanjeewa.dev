@@ -1,6 +1,5 @@
 import Link from "next/link";
 import "@/styles/templates.css";
-import ScrollReveal from "@/components/ScrollReveal";
 import { templates } from "@/data/templates";
 import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePreview";
 import TemplateCollection from "@/components/templates/TemplateCollection";
@@ -8,7 +7,7 @@ import TemplateCollection from "@/components/templates/TemplateCollection";
 export const metadata = {
   title: "Website Templates | Sanjeewa.dev",
   description:
-    "Explore polished live website concepts for service businesses and creative professionals, ready to adapt around a real brand and project scope.",
+    "Explore responsive website templates with live demos for service businesses and creative professionals, customised around your brand and project needs.",
   alternates: { canonical: "/templates" },
   openGraph: {
     title: "Website Templates | Sanjeewa.dev",
@@ -105,50 +104,78 @@ export default function TemplatesPage() {
 
         <section className="container templates-adapt" aria-labelledby="adapt-title">
           <div className="templates-adapt-heading">
-            <p className="section-kicker text-dark-muted">HOW IT WORKS</p>
+            <p className="section-kicker text-dark-muted">02 // THE PROCESS</p>
             <h2 id="adapt-title">
-              Start with the direction.
-              <br />
-              Make the final site yours.
+              From a starting point to{" "}
+              <span className="editorial-accent">a website of your own.</span>
             </h2>
+            <p>Choose a direction you like. I take care of the design and development needed to make it work for your business.</p>
           </div>
 
-          <div className="templates-adapt-list">
+          <ol className="templates-adapt-list">
             {[
-              ["01", "Choose the visual direction", "Pick the template whose tone, layout, and level of polish feels closest to the business you want to build."],
-              ["02", "Replace the demo identity", "Brand colors, typography, imagery, copy, services, and calls to action are adapted around the real business."],
-              ["03", "Shape the functionality", "Pages, CMS editing, forms, portfolios, booking flows, payments, and other features are adjusted to the actual scope."],
-              ["04", "Launch on the real setup", "The finished website is configured for the client’s own domain, hosting, analytics, integrations, and production content."],
+              ["01", "Choose a direction", "Explore the live demos and choose a design that feels right for your business."],
+              ["02", "Make it your brand", "Adapt the colours, typography, imagery, content and services to reflect your own identity."],
+              ["03", "Build what you need", "Shape the pages, forms, CMS, bookings and integrations around the agreed project scope."],
+              ["04", "Launch with confidence", "Test the finished site and configure your domain, hosting and production setup."],
             ].map(([number, title, copy]) => (
-              <article className="scroll-fade-up" key={title}>
-                <span>{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
+              <li key={number}>
+                <span className="templates-step-number" aria-hidden="true">{number}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+              </li>
             ))}
+          </ol>
+        </section>
+
+        <section className="templates-benefits" aria-labelledby="templates-benefits-title">
+          <div className="container">
+            <div className="templates-benefits-heading">
+              <div>
+                <p className="section-kicker text-dark-muted">03 // WHY START HERE</p>
+                <h2 id="templates-benefits-title">A clearer way to <span className="editorial-accent">build.</span></h2>
+              </div>
+              <p>Start with something you can actually explore, without giving up the flexibility of a website shaped around your business.</p>
+            </div>
+            <div className="templates-benefits-grid">
+              {[
+                ["01", "See before you start", "Explore a working design before committing to a visual direction."],
+                ["02", "Less time starting over", "A clear foundation can reduce early design decisions and rework."],
+                ["03", "Still made for you", "Your branding, pages and functionality are adapted to the agreed scope."],
+              ].map(([number, title, copy]) => (
+                <article key={number}>
+                  <span className="templates-benefit-number" aria-hidden="true">{number} /</span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="container templates-cta scroll-fade-up">
-          <div>
-            <p className="section-kicker">LIKE ONE OF THESE DIRECTIONS?</p>
-            <h2>
-              Let&apos;s adapt it around{" "}
-              <span className="editorial-accent">your business.</span>
-            </h2>
-          </div>
-          <div>
-            <p>
-              Send me the template you like and a short note about what your website needs.
-              The final build can be simplified, expanded, or restyled around your business.
-            </p>
-            <Link className="btn-brand" href="/contact">
-              Tell Me About Your Website
-            </Link>
+        <section className="container templates-cta" aria-labelledby="templates-cta-title">
+          <div className="templates-cta-panel">
+            <div>
+              <p className="section-kicker">YOUR NEXT WEBSITE</p>
+              <h2 id="templates-cta-title">
+                Found a direction you like?{" "}
+                <span className="editorial-accent">Let&apos;s make it yours.</span>
+              </h2>
+            </div>
+            <div className="templates-cta-aside">
+              <p>Share the template you like and a little about your business. We can discuss the right design, features and project scope together.</p>
+              <Link className="btn-brand" href="/contact">
+                Tell Me About Your Website <span aria-hidden="true">↗</span>
+              </Link>
+              <a className="templates-cta-back" href="#templates-collection">
+                Explore the collection again <span aria-hidden="true">↑</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>
-      <ScrollReveal />
     </>
   );
 }
