@@ -30,7 +30,7 @@ export default function IndustriesPage() {
         })}
       </section>
       <section className="container industry-other">
-        <h2>Don't see your industry?</h2>
+        <h2>Don&apos;t see your industry?</h2>
         <p>I also build fully custom websites for other businesses and creative professionals.</p>
         <Link className="btn-brand" href="/contact">Discuss Your Website</Link>
       </section>
