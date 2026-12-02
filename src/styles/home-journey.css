@@ -120,3 +120,20 @@
   .hybrid-site *, .hybrid-site *::before, .hybrid-site *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   html:has(.hybrid-site) { scroll-behavior: auto; }
 }
+
+/* Premium project investment, separate from optional monthly care. */
+.hybrid-site .journey-pricing { padding-top: 0; padding-bottom: clamp(55px,7vw,100px); }
+.hybrid-site .journey-pricing .pricing-grid { gap: 18px; margin-bottom: 20px; }
+.hybrid-site .journey-price-card { min-width: 0; padding: clamp(24px,3vw,38px); border-radius: 18px; }
+.hybrid-site .journey-price-card .popular-badge { position: static; transform: none; align-self: flex-start; margin-bottom: 15px; letter-spacing: .06em; font-size: 9px; }
+.hybrid-site .journey-price-card .package-name { font-size: clamp(21px,2.2vw,29px); line-height: 1.2; }
+.hybrid-site .journey-price-card .price-amount { font-size: clamp(38px,4vw,54px); line-height: 1.1; }
+.hybrid-site .journey-price-card .price-label { font-size: 11px; letter-spacing: .06em; }
+.hybrid-site .journey-price-card .package-desc { min-height: 0; margin-bottom: 24px; line-height: 1.65; }
+.hybrid-site .journey-price-card .package-features li { font-size: 14px; line-height: 1.5; }
+.hybrid-site .journey-price-card .package-cta { gap: 10px; min-height: 44px; }
+.journey-price-notes { padding: 20px 24px; border: 1px solid var(--accent-line-dark); border-radius: 13px; background: var(--bg-soft-gray); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 30px; }
+.journey-price-notes p { font-size: 13px; line-height: 1.7; color: var(--text-dark-muted); }
+.journey-price-notes strong { color: var(--text-dark-main); }
+@media(max-width:1000px) { .hybrid-site .journey-pricing .pricing-grid { max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:720px) { .hybrid-site .journey-pricing .pricing-grid,.journey-price-notes { grid-template-columns: 1fr; } }
