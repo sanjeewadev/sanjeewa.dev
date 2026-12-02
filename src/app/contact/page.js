@@ -124,7 +124,7 @@ export default function Contact() {
                               <h2>Share the basics.</h2>
                               <p>Rough notes are completely fine. Share enough for me to understand the situation, and we can work out the details together after I reply.</p>
                           </div>
-                          <form action="https://api.web3forms.com/submit" method="POST" className="solid-premium-form" id="contactForm" noValidate>
+                          <form action="https://api.web3forms.com/submit" method="POST" className="solid-premium-form" id="contactForm">
                               
                               <input type="hidden" name="access_key" value="065ef0f5-7ba0-4210-add9-4534771c8b49" />
                               <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
@@ -132,32 +132,32 @@ export default function Contact() {
       
                               <div className="solid-input-group">
                                   <label htmlFor="name">Name / Brand</label>
-                                  <input type="text" id="name" name="name" required placeholder="e.g. Sanjeewa" />
-                                  <span className="error-text">Please enter your name (at least 2 characters).</span>
+                                  <input type="text" id="name" name="name" required minLength={2} autoComplete="name" aria-describedby="name-error" placeholder="e.g. Sanjeewa" />
+                                  <span id="name-error" className="error-text">Please enter your name (at least 2 characters).</span>
                               </div>
                               
                               <div className="solid-input-group">
                                   <label htmlFor="email">Email</label>
-                                  <input type="email" id="email" name="email" required placeholder="hello@yourbusiness.com" />
-                                  <span className="error-text">Please enter a valid email address.</span>
+                                  <input type="email" id="email" name="email" required autoComplete="email" aria-describedby="email-error" placeholder="hello@yourbusiness.com" />
+                                  <span id="email-error" className="error-text">Please enter a valid email address.</span>
                               </div>
                               
                               <div className="solid-input-group">
                                   <label htmlFor="service">What do you need?</label>
-                                  <select id="service" name="service" required defaultValue="">
+                                  <select id="service" name="service" required aria-describedby="service-error" defaultValue="">
                                       <option value="" disabled>Select a service</option>
                                       <option value="Website Development">Website Development — New Website</option>
                                       <option value="Website Management">Website Management — Content Editing</option>
                                       <option value="Website Maintenance">Website Maintenance — Monthly Care</option>
                                       <option value="Not Sure Yet">Not Sure Yet — Help Me Choose</option>
                                   </select>
-                                  <span className="error-text">Please select the service you are interested in.</span>
+                                  <span id="service-error" className="error-text">Please select the service you are interested in.</span>
                               </div>
                               
                               <div className="solid-input-group">
                                   <label htmlFor="country">Location (Country)</label>
-                                  <input type="text" id="country" name="country" required placeholder="e.g. Australia, France, UAE" />
-                                  <span className="error-text">Please let me know where you are located.</span>
+                                  <input type="text" id="country" name="country" required minLength={2} autoComplete="country-name" aria-describedby="country-error" placeholder="e.g. Australia, France, UAE" />
+                                  <span id="country-error" className="error-text">Please let me know where you are located.</span>
                               </div>
                               
                               <div className="solid-input-group">
@@ -175,8 +175,8 @@ export default function Contact() {
 
                               <div className="solid-input-group">
                                   <label htmlFor="message">Website / Project Details</label>
-                                  <textarea id="message" name="message" rows="5" required placeholder="Tell me about your business, goals, desired features and any existing website..."></textarea>
-                                  <span className="error-text">Please provide a few more details (at least 10 characters).</span>
+                                  <textarea id="message" name="message" rows="5" required minLength={10} aria-describedby="message-error" placeholder="Tell me about your business, goals, desired features and any existing website..."></textarea>
+                                  <span id="message-error" className="error-text">Please provide a few more details (at least 10 characters).</span>
                               </div>
                               
                               <button type="submit" className="submit-btn btn-brand btn-full-width mt-32">Send Message</button>
