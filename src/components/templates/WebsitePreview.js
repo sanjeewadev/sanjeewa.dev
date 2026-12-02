@@ -21,9 +21,10 @@ function TerrainPreview({ loading = "lazy" } = {}) {
     <div className="template-site template-site-terrain" role="img" aria-label="Terrain Outdoor Co. homepage preview">
       <img
         className="template-terrain-photo"
-        src="https://images.unsplash.com/photo-1783125127199-860da9744dcc?auto=format&fit=crop&w=1800&q=90"
+        src="https://images.unsplash.com/photo-1783125127199-860da9744dcc?auto=format&fit=crop&w=1000&q=85"
         alt=""
         loading={loading}
+        decoding="async"
       />
       <div className="template-terrain-shade" aria-hidden="true" />
 
@@ -105,9 +106,10 @@ function ElaraPreview({ loading = "lazy" } = {}) {
 
         <figure className="template-elara-visual">
           <img
-            src="https://images.pexels.com/photos/39974656/pexels-photo-39974656.jpeg?auto=compress&cs=tinysrgb&w=1800"
+            src="https://images.pexels.com/photos/39974656/pexels-photo-39974656.jpeg?auto=compress&cs=tinysrgb&w=1000"
             alt=""
             loading={loading}
+            decoding="async"
           />
           <figcaption>
             <span>Elara Vale</span>
