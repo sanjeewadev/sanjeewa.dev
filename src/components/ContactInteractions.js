@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { findTemplate } from "@/data/templates";
 export default function ContactInteractions() {
   useEffect(() => {
     const copyButtons = Array.from(document.querySelectorAll("[data-copy]"));
@@ -10,6 +11,14 @@ export default function ContactInteractions() {
     const form = document.getElementById("contactForm");
     if (!form) return () => copyCleanups.forEach((fn) => fn());
     const nameInput = document.getElementById("name"), emailInput = document.getElementById("email"), serviceInput = document.getElementById("service"), countryInput = document.getElementById("country"), messageInput = document.getElementById("message");
+    // Accept only catalogued template IDs and never replace a visitor's own text.
+    const selectedTemplate = findTemplate(new URLSearchParams(window.location.search).get("template"));
+    if (selectedTemplate) {
+      if (serviceInput && !serviceInput.value) serviceInput.value = "Website Development";
+      if (messageInput && !messageInput.value.trim()) {
+        messageInput.value = `I'm interested in the ${selectedTemplate.name} website style. I'd like to discuss adapting it for my business.\n\n`;
+      }
+    }
     const validName = () => nameInput.value.trim().length >= 2;
     const validEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
     const validService = () => serviceInput.value.trim().length >= 2;
