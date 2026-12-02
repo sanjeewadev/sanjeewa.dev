@@ -137,3 +137,12 @@
 .journey-price-notes strong { color: var(--text-dark-main); }
 @media(max-width:1000px) { .hybrid-site .journey-pricing .pricing-grid { max-width: none; grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:720px) { .hybrid-site .journey-pricing .pricing-grid,.journey-price-notes { grid-template-columns: 1fr; } }
+
+/* Native disclosure controls work even without client-side scripts. */
+.hybrid-site .journey-faq-item > summary { list-style: none; gap: 18px; }
+.hybrid-site .journey-faq-item > summary::-webkit-details-marker { display: none; }
+.hybrid-site .journey-faq-item > summary .faq-icon { flex-shrink: 0; }
+.hybrid-site .journey-faq-item[open] > summary .faq-icon { transform: rotate(45deg); color: var(--accent-brand); }
+.hybrid-site .journey-faq-item > .faq-answer { max-height: none; overflow: visible; transition: none; }
+.hybrid-site .journey-faq-item[open] > .faq-answer { padding-bottom: 28px; }
+.hybrid-site .journey-faq-item > .faq-answer p { padding-right: 0; }
