@@ -3,18 +3,18 @@ import ScrollReveal from "@/components/ScrollReveal";
 import ContactInteractions from "@/components/ContactInteractions";
 
 export const metadata = {
-  title: "Contact Sanjeewa | Website Development & Maintenance",
+  title: "Contact Sanjeewa | Website Development & Ongoing Care",
   description: "Tell me what you want to build, improve, or maintain. No technical brief required—just share the basics and I will personally reply within 24 hours.",
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact Sanjeewa | Website Development & Maintenance", description: "Tell me what you want to build, improve, or maintain. No technical brief required—just share the basics and I will personally reply within 24 hours.", url: "/contact", type: "website", images: [{ url: "/og-image.png", alt: "Sanjeewa - Premium Web Development and Custom Website Design" }] },
-  twitter: { card: "summary_large_image", title: "Contact Sanjeewa | Website Development & Maintenance", description: "Tell me what you want to build, improve, or maintain. No technical brief required—just share the basics and I will personally reply within 24 hours.", images: ["/og-image.png"] },
+  openGraph: { title: "Contact Sanjeewa | Website Development & Ongoing Care", description: "Tell me what you want to build, improve, or maintain. No technical brief required—just share the basics and I will personally reply within 24 hours.", url: "/contact", type: "website", images: [{ url: "/og-image.png", alt: "Sanjeewa - Premium Web Development and Custom Website Design" }] },
+  twitter: { card: "summary_large_image", title: "Contact Sanjeewa | Website Development & Ongoing Care", description: "Tell me what you want to build, improve, or maintain. No technical brief required—just share the basics and I will personally reply within 24 hours.", images: ["/og-image.png"] },
 };
 
 const schemaData = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contact Sanjeewa Vipula Kumara",
-  "description": "Contact Sanjeewa about a new website, improving an existing website, or monthly website maintenance.",
+  "description": "Contact Sanjeewa about website development, content management, or ongoing website maintenance.",
   "url": "https://sanjeewa.dev/contact",
   "mainEntity": {
     "@type": "Person",
@@ -68,6 +68,7 @@ export default function Contact() {
 
                           <div className="support-services">
                               <span>New Website</span>
+                              <span>Content Management</span>
                               <span>Monthly Website Care</span>
                               <span>Improve an Existing Site</span>
                           </div>
@@ -146,6 +147,7 @@ export default function Contact() {
                                   <select id="service" name="service" required defaultValue="">
                                       <option value="" disabled>Select a service</option>
                                       <option value="Website Development">Website Development — New Website</option>
+                                      <option value="Website Management">Website Management — Content Editing</option>
                                       <option value="Website Maintenance">Website Maintenance — Monthly Care</option>
                                       <option value="Not Sure Yet">Not Sure Yet — Help Me Choose</option>
                                   </select>
@@ -159,15 +161,28 @@ export default function Contact() {
                               </div>
                               
                               <div className="solid-input-group">
+                                  <label htmlFor="budget">Estimated project budget (optional)</label>
+                                  <select id="budget" name="budget" defaultValue="">
+                                      <option value="">Not specified</option>
+                                      <option value="Under $1,000 USD">Under $1,000 USD</option>
+                                      <option value="$1,000–$1,500 USD">$1,000–$1,500 USD</option>
+                                      <option value="$1,500–$2,000 USD">$1,500–$2,000 USD</option>
+                                      <option value="$2,000+ USD">$2,000+ USD</option>
+                                      <option value="Monthly maintenance">Monthly maintenance</option>
+                                      <option value="Need guidance">I need guidance</option>
+                                  </select>
+                              </div>
+
+                              <div className="solid-input-group">
                                   <label htmlFor="message">Website / Project Details</label>
-                                  <textarea id="message" name="message" rows="5" required placeholder="Tell me about your business, what you want the website to do better, or what feels difficult right now..."></textarea>
+                                  <textarea id="message" name="message" rows="5" required placeholder="Tell me about your business, goals, desired features and any existing website..."></textarea>
                                   <span className="error-text">Please provide a few more details (at least 10 characters).</span>
                               </div>
                               
                               <button type="submit" className="submit-btn btn-brand btn-full-width mt-32">Send Message</button>
                               
                               <p className="form-privacy-note">
-                                  <span aria-hidden="true">🔒</span> Your details are only used to reply to your enquiry.
+                                  <span aria-hidden="true">🔒</span> Your details are used to respond to your enquiry. Please do not include sensitive personal or medical information.
                               </p>
                           </form>
                       </div>
