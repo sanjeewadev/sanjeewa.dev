@@ -149,3 +149,17 @@ h6 {
 .delay-300 {
   transition-delay: 200ms;
 }
+
+/* Content remains readable before hydration and when animation is unavailable. */
+.scroll-fade-up:not([data-reveal-pending]) { opacity: 1; transform: none; }
+.scroll-fade-up[data-reveal-pending]:focus-within { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-fade-up, .scroll-fade-up[data-reveal-pending] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-brand { transition: none; }
+  .btn-brand:hover { transform: none; }
+}
