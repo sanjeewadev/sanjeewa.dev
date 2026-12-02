@@ -1,0 +1,78 @@
+/* Website management landing page and isolated browser-only showcase. */
+.management-page.industry-page { padding-top:116px; padding-bottom:clamp(48px,6vw,88px); }
+.management-breadcrumb { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12px; color:var(--text-dark-muted); margin-bottom:18px; }
+.management-breadcrumb a { color:inherit; text-decoration:none; }
+.management-breadcrumb [aria-current] { color:var(--text-dark-main); font-weight:700; }
+.management-hero-panel,.management-final-panel { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:center; gap:clamp(26px,5vw,74px); padding:clamp(30px,5vw,76px); border:1px solid #303b54; border-radius:26px; background:radial-gradient(ellipse at 95% 0%,rgba(40,85,217,.34),transparent 65%),#141923; color:#fff; }
+.management-kicker { color:#b5c3ff; font-size:11px; font-weight:700; letter-spacing:.12em; }
+.management-hero h1 { font-size:clamp(42px,5.8vw,84px); line-height:1.02; letter-spacing:-.052em; font-weight:600; margin:19px 0 24px; }
+.management-hero h1 .editorial-accent,.management-final h2 .editorial-accent { display:block; color:#c7d3fc; }
+.management-hero-panel > div:first-child > p:not(.management-kicker),.management-final-panel p:not(.management-kicker) { color:#c1c7d5; font-size:16px; line-height:1.75; max-width:590px; }
+.management-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.management-actions .btn-brand,.management-outline,.management-final .btn-brand { min-height:48px; gap:10px; text-align:center; }
+.management-outline { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border:1px solid rgba(255,255,255,.3); border-radius:999px; text-decoration:none; color:#f0f2f8; font-size:13px; font-weight:700; }
+.management-outline:hover { background:rgba(255,255,255,.08); border-color:#c3d0ff; }
+.management-hero-list { border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:clamp(20px,3vw,34px); background:rgba(11,17,30,.34); }
+.management-hero-list > p { color:#b5c3ff; font-size:10px; font-weight:700; letter-spacing:.09em; margin-bottom:8px; }
+.management-hero-list > div { display:flex; align-items:center; gap:12px; padding:17px 0; border-bottom:1px solid rgba(255,255,255,.15); font-size:clamp(14px,1.4vw,19px); font-weight:600; }
+.management-hero-list > div span { color:#b5c3ff; }
+.management-hero-list small { display:block; margin-top:15px; color:#b7c0d4; font-size:12px; line-height:1.6; }
+.management-section { padding-top:clamp(54px,7vw,100px); padding-bottom:clamp(54px,7vw,100px); }
+#dashboard-example { scroll-margin-top:105px; }
+.management-heading { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:end; gap:clamp(18px,5vw,76px); margin-bottom:clamp(27px,4vw,48px); }
+.management-heading h2,.management-final h2 { font-size:clamp(35px,4.4vw,62px); line-height:1.07; letter-spacing:-.045em; font-weight:600; margin-top:12px; }
+.management-heading .editorial-accent { color:#494541; }
+.management-heading > p { color:var(--text-dark-muted); font-size:16px; line-height:1.75; max-width:530px; }
+.management-demo { border:1px solid #d8dfea; border-radius:18px; background:#fff; color:#202735; overflow:hidden; box-shadow:0 14px 38px rgba(31,42,63,.07); }
+.management-demo-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:16px 20px; border-bottom:1px solid #e2e7ef; background:#f7f9fc; }
+.management-demo-bar > div { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+.management-demo-dot { width:9px; height:9px; background:#2855d9; border-radius:50%; }
+.management-demo-bar strong { font-size:14px; }
+.management-demo-label { font-size:10px; color:#45577b; background:#eaf0ff; border-radius:999px; padding:5px 8px; }
+.management-demo button { font:inherit; cursor:pointer; }
+.management-demo-bar button { color:#45577b; background:transparent; border:1px solid #d8dfea; padding:7px 12px; border-radius:8px; font-size:12px; font-weight:700; }
+.management-demo-grid { display:grid; grid-template-columns:155px minmax(0,1fr) minmax(0,1fr); }
+.management-demo-sidebar { display:flex; flex-direction:column; gap:5px; padding:23px 12px; border-right:1px solid #e2e7ef; background:#f7f9fc; }
+.management-demo-sidebar > span,.management-demo-eyebrow { color:#67758c; font-size:10px; font-weight:700; letter-spacing:.08em; }
+.management-demo-sidebar > span { padding:0 10px 6px; }
+.management-demo-sidebar button { display:block; text-align:left; border:0; background:transparent; border-radius:7px; color:#455268; font-size:13px; font-weight:600; padding:10px; }
+.management-demo-sidebar button[aria-pressed=true] { background:#e7edff; color:#2349b5; }
+.management-demo-sidebar button:hover { background:#eaf0ff; }
+.management-demo-editor,.management-demo-preview { padding:clamp(19px,2.5vw,30px); min-width:0; }
+.management-demo-editor h3 { font-size:22px; margin-top:8px; line-height:1.25; }
+.management-demo-editor > p:not(.management-demo-eyebrow):not(.management-demo-notice),.management-demo-preview > p:last-child { color:#667185; font-size:12px; line-height:1.65; margin-top:9px; }
+.management-demo-editor label { display:block; margin:17px 0 6px; font-size:12px; font-weight:700; color:#344158; }
+.management-demo-editor input,.management-demo-editor textarea { width:100%; min-width:0; border:1px solid #d6dce6; border-radius:7px; padding:10px 11px; color:#202735; background:#fff; font:inherit; font-size:13px; line-height:1.5; }
+.management-demo-editor textarea { resize:vertical; min-height:75px; }
+.management-demo-save { margin-top:15px; padding:10px 14px; border:0; border-radius:8px; background:#2855d9; color:white; font-size:13px!important; font-weight:700!important; }
+.management-demo-save:disabled { opacity:.5; cursor:not-allowed; }
+.management-demo-notice { min-height:18px; font-size:12px; color:#235b3f; margin-top:12px; }
+.management-demo-entries { margin:18px 0; list-style:none; padding:0; }
+.management-demo-entries li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-bottom:1px solid #e2e7ef; padding:12px 0; font-size:12px; }
+.management-demo-entries li span { color:#52627a; font-size:11px; }
+.management-demo-preview { background:#f0f3f7; border-left:1px solid #e2e7ef; }
+.management-sample-site { margin-top:16px; border-radius:10px; padding:clamp(20px,3vw,38px); min-height:220px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:13px; background:linear-gradient(135deg,#34584b,#1e372d); color:#fff; overflow-wrap:anywhere; }
+.management-sample-site > p:first-child { font-size:9px; letter-spacing:.12em; color:#c5d9cf; font-weight:700; }
+.management-sample-site h3 { font-size:clamp(24px,2.6vw,36px); line-height:1.08; letter-spacing:-.04em; font-weight:600; }
+.management-sample-site > p:not(:first-child) { font-size:12px; line-height:1.6; color:#e1ebe6; }
+.management-sample-site > span { font-size:10px; padding:9px 11px; border-radius:5px; background:#eef1e6; color:#244438; font-weight:700; }
+.management-demo-footer { border-top:1px solid #e2e7ef; padding:15px 20px; background:#f7f9fc; font-size:12px; line-height:1.65; color:#52627a; }
+.management-features { background:var(--bg-soft-gray); border-block:1px solid var(--accent-line-dark); }
+.management-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.management-feature-grid article,.management-compare-grid article { min-width:0; border:1px solid var(--accent-line-dark); border-radius:16px; padding:clamp(22px,3vw,36px); background:var(--bg-pure-white); }
+.management-feature-grid article > span { display:inline-block; color:var(--accent-brand); font-weight:700; font-size:12px; margin-bottom:20px; }
+.management-feature-grid h3,.management-compare-grid h3 { font-size:clamp(21px,2.2vw,29px); line-height:1.2; letter-spacing:-.03em; }
+.management-feature-grid p,.management-compare-grid p:not(.industry-kicker) { margin-top:13px; color:var(--text-dark-muted); font-size:15px; line-height:1.7; }
+.management-compare-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.management-compare-grid article:first-child { background:linear-gradient(145deg,#eef2ff,#fff); border-color:#d7e0fa; }
+.management-compare-grid article { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.management-compare-grid p:not(.industry-kicker) { margin-top:0; }
+.management-compare-grid .industry-link { margin-top:auto; padding-top:7px; }
+.management-note { color:var(--text-dark-muted); font-size:13px; line-height:1.75; max-width:850px; margin-top:22px; }
+.management-final-panel { grid-template-columns:minmax(0,1fr) auto; }
+.management-final h2 { margin-bottom:18px; }
+.management-page :is(.management-hero-panel,.management-final-panel) a:focus-visible { outline-color:#c7d3fc; }
+.management-demo :focus-visible { outline:2px solid #2855d9; outline-offset:3px; }
+@media(max-width:980px) { .management-hero-panel,.management-heading,.management-final-panel { grid-template-columns:1fr; } .management-final .btn-brand { width:fit-content; } .management-demo-grid { grid-template-columns:130px minmax(0,1fr); } .management-demo-preview { grid-column:2; border-left:0; border-top:1px solid #e2e7ef; } .management-demo-sidebar { grid-row:span 2; } .management-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .management-page.industry-page { padding-top:108px; } .management-hero-panel,.management-final-panel { padding:25px 20px; border-radius:18px; } .management-hero h1 { font-size:clamp(37px,10vw,55px); } .management-actions > a,.management-final .btn-brand { width:100%; } .management-demo-grid { grid-template-columns:1fr; } .management-demo-sidebar { grid-row:auto; flex-direction:row; flex-wrap:wrap; border-right:0; border-bottom:1px solid #e2e7ef; padding:12px; gap:4px; } .management-demo-sidebar > span { display:none; } .management-demo-sidebar button { font-size:12px; } .management-demo-preview { grid-column:1; } .management-feature-grid,.management-compare-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .management-page *, .management-page *::before,.management-page *::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } .management-page .btn-brand:hover { transform:none; } html:has(.management-page) { scroll-behavior:auto; } }
