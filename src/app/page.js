@@ -3,11 +3,11 @@ import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { industries, getIndustryTemplates } from "@/data/industries";
-import { websitePackages, pricingAnswer } from "@/data/websitePackages";
+import { websitePackages } from "@/data/websitePackages";
+import { siteFaq } from "@/data/siteFaq";
 import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePreview";
 import "@/styles/templates.css";
 import "@/styles/home-journey.css";
-import FaqInteractions from "@/components/FaqInteractions";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -36,45 +36,16 @@ const schemaData = {
       "@id": "https://sanjeewa.dev/#service",
       "url": "https://sanjeewa.dev",
       "name": "Sanjeewa Dev",
-      "description": "Professional custom website development and ongoing website care for service businesses, creative professionals, and growing brands",
-      "priceRange": "Project-based pricing; optional monthly maintenance"
+      "description": "Professional website development, content management and ongoing website care for businesses and creative professionals",
+      "priceRange": "Website projects from $1,000 USD; optional maintenance from $19/month"
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How much does a custom small business website cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": pricingAnswer
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need SEO for my small business website?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every website I build includes a strong technical SEO foundation, including fast performance and mobile optimization so search engines can understand the site properly. Ongoing SEO campaigns are separate from website maintenance."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need technical knowledge to work with a web developer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Clients can explain their business goals in normal language. I handle the technical decisions, explain important choices clearly, and keep the process straightforward without requiring a technical brief."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you offer monthly website maintenance?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. I offer monthly website maintenance plans for websites I build and for existing websites after a quick technical review. Plans can include health checks, small content updates, bug fixes, performance checks, security and update checks, and ongoing technical support."
-          }
-        }
-      ]
+      "mainEntity": siteFaq.map(([name, answer]) => ({
+        "@type": "Question",
+        name,
+        "acceptedAnswer": { "@type": "Answer", "text": answer },
+      }))
     }
   ]
 };
@@ -483,115 +454,25 @@ export default function Home() {
                   </section>
       
                   
-                  <section id="faq" className="container section-faq">
-                      <div className="section-label-block centered mb-64">
-                          <p className="section-kicker text-dark-muted">10 // PROJECT DETAILS</p>
-                          <h2 className="scroll-fade-up">Common <span className="text-brand">Questions.</span></h2>
-                      </div>
-      
-                      <div className="faq-container">
-                          
-                          <div className="faq-item scroll-fade-up delay-0">
-                              <button className="faq-question">
-                                  <span>How much does a custom small business website cost?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>{pricingAnswer}</p>
-                              </div>
-                          </div>
-      
-                          <div className="faq-item scroll-fade-up delay-100">
-                              <button className="faq-question">
-                                  <span>Do I need SEO for my small business website?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>Yes. Every website I build includes a strong technical SEO foundation, including performance and mobile optimization so search engines can understand the site properly. The monthly maintenance plans focus on ongoing website care rather than SEO campaigns.</p>
-                              </div>
-                          </div>
-      
-                          <div className="faq-item scroll-fade-up delay-200">
-                              <button className="faq-question">
-                                  <span>How long does it take to build a custom business website?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>The timeline depends on the scope, content, integrations and feedback. We agree on the milestones before development, and I share progress throughout the project.</p>
-                              </div>
-                          </div>
-      
-                          <div className="faq-item scroll-fade-up delay-250">
-                              <button className="faq-question">
-                                  <span>I’m not technical. Is that a problem?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>Not at all. You can explain your business in normal language—I’ll handle the technical decisions and explain anything important clearly. You do not need to arrive with a technical brief or know exactly what platform you need.</p>
-                              </div>
-                          </div>
+                  <section id="faq" className="container section-faq" aria-labelledby="home-faq-title">
+            <div className="section-label-block centered mb-64">
+              <p className="section-kicker text-dark-muted">10 // PROJECT DETAILS</p>
+              <h2 id="home-faq-title">Common <span className="text-brand">Questions.</span></h2>
+            </div>
+            <div className="faq-container">
+              {siteFaq.map(([question, answer]) => (
+                <details className="faq-item journey-faq-item" key={question}>
+                  <summary className="faq-question">
+                    <span>{question}</span>
+                    <span className="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg></span>
+                  </summary>
+                  <div className="faq-answer"><p>{answer}</p></div>
+                </details>
+              ))}
+            </div>
+          </section>
 
-                          <div className="faq-item scroll-fade-up delay-300">
-                              <button className="faq-question">
-                                  <span>How does the process work if we are in different countries?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>I regularly work remotely with clients in Australia, Europe, and elsewhere. We use clear email communication and simple milestone reviews, so distance does not make the project feel complicated or disconnected.</p>
-                              </div>
-                          </div>
-      
-                          <div className="faq-item scroll-fade-up delay-350">
-                              <button className="faq-question">
-                                  <span>Can you maintain a website that you did not build?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>Yes. You do not need to have had your website built by me. I can take over ongoing maintenance for an existing website after a quick technical review to make sure I have the access and setup needed to support it properly.</p>
-                              </div>
-                          </div>
-
-                          <div className="faq-item scroll-fade-up delay-400">
-                              <button className="faq-question">
-                                  <span>What is included in monthly website maintenance?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>Maintenance covers the ongoing care defined by your plan, such as health checks, small content changes, minor bug fixes, form and link checks, performance reviews, and software or security checks where applicable. Major redesigns, new pages, or new features are separate development work.</p>
-                              </div>
-                          </div>
-
-                          <div className="faq-item scroll-fade-up delay-400">
-                              <button className="faq-question">
-                                  <span>Do I own the website and the domain?</span>
-                                  <div className="faq-icon">
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                  </div>
-                              </button>
-                              <div className="faq-answer">
-                                  <p>Yes. Your domain and hosting accounts stay in your name, and you pay those providers directly so you keep control of them. Once the project is paid in full, you also own the website project files provided as part of the agreed scope.</p>
-                              </div>
-                          </div>
-      
-                      </div>
-                  </section>
-      
-                  
-                  <section className="container section-final-cta scroll-fade-up">
+          <section className="container section-final-cta scroll-fade-up">
                       <div className="final-cta-content">
                           <h2 className="final-cta-title">Ready for a website that <span className="editorial-accent text-editorial-ink">works for your business?</span></h2>
                           <p className="final-cta-text">Tell me what your business needs. Whether it is a new website, an existing site that needs care, or a design direction you have seen here, we can work out the right next step.</p>
@@ -606,7 +487,6 @@ export default function Home() {
       
           </main>
       <ScrollReveal />
-      <FaqInteractions />
     </>
   );
 }
