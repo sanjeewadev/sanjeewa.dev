@@ -150,7 +150,7 @@ export default function IndustriesPage() {
           </div>
           <div className="directory-support">
             <p>Need to manage your own content or keep your website healthy after launch?</p>
-            <div><Link href="/website-management" className="directory-text-link">Website Management ↗</Link><Link href="/#maintenance" className="directory-text-link">Website Maintenance ↗</Link></div>
+            <div><Link href="/website-management" className="directory-text-link">Website Management ↗</Link><Link href="/contact?service=maintenance#contactForm" className="directory-text-link">Ask About Website Maintenance ↗</Link></div>
           </div>
         </div>
       </section>

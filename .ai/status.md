@@ -18,4 +18,6 @@ Chats 15–16: Option A closing invitation implemented as final homepage section
 
 Chats 17–18: combined A/B compact editorial footer implemented globally. Italic signature, closing line, minimal navigation, existing LinkedIn/GitHub links retained, native return-to-beginning anchor and copyright/location. About and Work retain temporary homepage anchors. Removed commercial footer links, not underlying routes. Runtime QA pending.
 
-Next: Chat 19 — homepage polish, legacy homepage cleanup and technical QA. Main and deploy must remain unchanged.
+Chat 19: removed remaining legacy commercial homepage markup and unused imports; six personal chapters remain in order. Homepage metadata and Person schema updated; obsolete service/FAQ schema removed. Known links from legacy industry and management pages to removed pricing/maintenance anchors now point to relevant existing contact inquiries. Legacy routes, data, CSS and assets preserved for migration. Source review completed; CI and browser QA remain pending. Homepage ready for owner visual review, not launch.
+
+Next: owner visual review, then About, Work and Contact pages, legacy URL migration and launch QA. Main and deploy must remain unchanged.

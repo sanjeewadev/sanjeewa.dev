@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export const metadata = {
   metadataBase: new URL("https://sanjeewa.dev"),
   title: "Sanjeewa.dev",
-  description: "Professional website development, content management and ongoing technical care for businesses and creative professionals.",
+  description: "Personal website of Sanjeewa Vipula Kumara — experiences, ideas and selected work.",
   robots: { index: true, follow: true },
   authors: [{ name: "Sanjeewa Vipula Kumara" }],
   icons: {
