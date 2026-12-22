@@ -44,6 +44,7 @@
   /* Typography - Premium Minimal */
   --font-heading: "Manrope", system-ui, -apple-system, sans-serif;
   --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-personal-heading: "Inter", Arial, sans-serif;
   --font-editorial: "Instrument Serif", Georgia, serif;
   --container-width: 1400px;
   --container-padding: 5vw;

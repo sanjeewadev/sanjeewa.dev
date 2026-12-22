@@ -32,21 +32,22 @@
 }
 .prologue-title {
   grid-column: 1 / 10;
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  font-size: clamp(56px, 7.5vw, 112px);
-  line-height: .99;
+  font-family: var(--font-personal-heading);
+  font-weight: 500;
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.12;
   letter-spacing: -.035em;
   margin: 0;
 }
 .prologue-title span, .prologue-title em { display: block; }
 .prologue-title .prologue-name {
-  font-size: 1.15em;
+  font-size: 1em;
   margin-bottom: .15em;
 }
 .prologue-title em {
   color: var(--olive);
-  font-weight: 400;
+  font-weight: 500;
+  font-style: normal;
 }
 .prologue-description {
   grid-column: 10 / -1;
@@ -88,7 +89,7 @@
     padding-bottom: 16px;
   }
   .prologue-content { display: block; }
-  .prologue-title { font-size: clamp(43px, 10.7vw, 74px); }
+  .prologue-title { font-size: clamp(29px, 7.5vw, 53px); }
   .prologue-description { margin: 32px 0 0 auto; max-width: min(78%, 290px); }
   .prologue-bottom { font-size: 9px; letter-spacing: .025em; }
 }

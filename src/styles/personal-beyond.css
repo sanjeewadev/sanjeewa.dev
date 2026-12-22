@@ -16,10 +16,10 @@
 }
 .beyond-grid h2 {
   grid-column: 1 / 10;
-  font: 400 clamp(48px, 6vw, 88px)/1.02 var(--font-editorial);
+  font: 500 clamp(34px, 4.3vw, 63px)/1.12 var(--font-personal-heading);
   letter-spacing: -.025em;
 }
-.beyond-grid h2 em { color: var(--olive); font-weight: 400; }
+.beyond-grid h2 em { color: var(--olive); font-weight: 500; font-style: normal; }
 .beyond-reflection { grid-column: 8 / -1; max-width: 420px; }
 .beyond-reflection p {
   font: 400 16px/1.85 var(--font-body);
@@ -38,7 +38,7 @@
 @media (max-width: 700px) {
   .beyond-grid { grid-template-columns: 1fr; }
   .beyond-grid h2, .beyond-reflection { grid-column: 1; }
-  .beyond-grid h2 { font-size: clamp(46px, 10vw, 64px); }
+  .beyond-grid h2 { font-size: clamp(30px, 7vw, 46px); }
   .beyond-reflection { margin-left: auto; max-width: 85%; }
   .beyond-reflection p { font-size: 15px; }
 }
