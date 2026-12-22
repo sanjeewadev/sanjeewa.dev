@@ -4,8 +4,18 @@
    ========================================= */
 
 :root {
+  /* Personal editorial foundation; legacy component tokens retained during migration. */
+  --paper: #F5F3ED;
+  --ink: #22231F;
+  --editorial-muted: #686960;
+  --olive: #53634B;
+  --paper-divider: #DDDAD1;
+  --paper-stone: #E9E5DC;
+  --paper-ivory: #FBFAF7;
+  --muted-bronze: #A08B6C;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   /* Warm Premium Light Palette */
-  --bg-page: #fcfbf8;
+  --bg-page: var(--paper);
   --bg-pure-white: #ffffff;
   --bg-soft-gray: #f5f2ee;
 
@@ -14,7 +24,7 @@
   --bg-dark-surface: #202329;
 
   /* Typography */
-  --text-dark-main: #171717;
+  --text-dark-main: var(--ink);
   --text-dark-muted: #6d6966;
   --text-light-main: #ffffff;
   --text-light-muted: #a5a5a5;

@@ -1,0 +1,54 @@
+/* Chapter 05 — a quiet reflection; personal photographs to follow. */
+.personal-beyond { background: var(--paper); color: var(--ink); }
+.beyond-inner { padding-top: clamp(76px, 10vw, 150px); padding-bottom: clamp(76px, 10vw, 150px); }
+.beyond-kicker {
+  font: 400 11px/1.6 var(--font-mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+.beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.5vw, 36px);
+  row-gap: clamp(28px, 4vw, 56px);
+}
+.beyond-grid h2 {
+  grid-column: 1 / 10;
+  font: 400 clamp(48px, 6vw, 88px)/1.02 var(--font-editorial);
+  letter-spacing: -.025em;
+}
+.beyond-grid h2 em { color: var(--olive); font-weight: 400; }
+.beyond-reflection { grid-column: 8 / -1; max-width: 420px; }
+.beyond-reflection p {
+  font: 400 16px/1.85 var(--font-body);
+  color: var(--editorial-muted);
+  margin-bottom: 18px;
+}
+.beyond-reflection .beyond-note {
+  font: italic 400 34px/1.2 var(--font-editorial);
+  color: var(--olive);
+  margin: 28px 0 0;
+}
+@media (max-width: 900px) {
+  .beyond-grid h2 { grid-column: 1 / -1; }
+  .beyond-reflection { grid-column: 6 / -1; }
+}
+@media (max-width: 700px) {
+  .beyond-grid { grid-template-columns: 1fr; }
+  .beyond-grid h2, .beyond-reflection { grid-column: 1; }
+  .beyond-grid h2 { font-size: clamp(46px, 10vw, 64px); }
+  .beyond-reflection { margin-left: auto; max-width: 85%; }
+  .beyond-reflection p { font-size: 15px; }
+}
+/* Reserved for genuine, owner-approved photographs. No empty gallery is rendered. */
+.beyond-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); align-items: start; margin-top: clamp(40px, 6vw, 80px); }
+.beyond-gallery figure { margin: 0; }
+.beyond-gallery figure:nth-child(2) { margin-top: 48px; }
+.beyond-gallery img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.beyond-gallery figcaption { font: 400 11px/1.6 var(--font-mono); color: var(--editorial-muted); padding-top: 12px; }
+@media (max-width: 700px) {
+  .beyond-gallery { grid-template-columns: 1fr; }
+  .beyond-gallery figure:nth-child(2) { margin-top: 0; }
+}

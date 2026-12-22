@@ -189,7 +189,7 @@ export default async function IndustryPage({ params }) {
       <section className="container detail-section detail-final" aria-labelledby="industry-contact-title">
         <div className="detail-final-panel">
           <div><p className="industry-kicker">LET&apos;S TALK ABOUT YOUR BUSINESS</p><h2 id="industry-contact-title">Ready for a website <span className="editorial-accent">built around you?</span></h2><p>Tell me what you need. We can explore the best direction, features and scope for your business.</p></div>
-          <div className="detail-actions"><Link href={inquiryLink(industry)} className="btn-brand">Discuss Your Website <span aria-hidden="true">↗</span></Link><Link href="/#packages" className="detail-outline">Explore Website Pricing <span aria-hidden="true">→</span></Link></div>
+          <div className="detail-actions"><Link href={inquiryLink(industry)} className="btn-brand">Discuss Your Website <span aria-hidden="true">↗</span></Link><Link href="/contact?service=development#contactForm" className="detail-outline">Ask About Website Pricing <span aria-hidden="true">→</span></Link></div>
         </div>
         <nav className="detail-other-industries" aria-label="Explore other industries">
           <Link href="/industries" className="industry-link">← All industries</Link>

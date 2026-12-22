@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export const metadata = {
   metadataBase: new URL("https://sanjeewa.dev"),
   title: "Sanjeewa.dev",
-  description: "Professional website development, content management and ongoing technical care for businesses and creative professionals.",
+  description: "Personal website of Sanjeewa Vipula Kumara — experiences, ideas and selected work.",
   robots: { index: true, follow: true },
   authors: [{ name: "Sanjeewa Vipula Kumara" }],
   icons: {
@@ -21,9 +21,9 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body><Nav />{children}<Footer /></body>
+      <body id="page-beginning"><Nav />{children}<Footer /></body>
     </html>
   );
 }

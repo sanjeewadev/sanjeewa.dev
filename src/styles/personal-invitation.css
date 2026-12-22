@@ -1,0 +1,23 @@
+/* Chapter 06 — an open invitation. */
+.personal-invitation { background: var(--paper); color: var(--ink); }
+.invitation-content { border-top: 1px solid var(--paper-divider); padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(80px, 11vw, 160px); }
+.invitation-kicker { font: 400 11px/1.6 var(--font-mono); letter-spacing: .055em; text-transform: uppercase; color: var(--editorial-muted); margin-bottom: clamp(36px, 6vw, 84px); }
+.invitation-content h2 { font: 400 clamp(48px, 7vw, 100px)/1.02 var(--font-editorial); letter-spacing: -.025em; }
+.invitation-content h2 em { color: var(--olive); font-weight: 400; }
+.invitation-note { width: 38%; max-width: 420px; margin: clamp(28px, 5vw, 64px) 0 0 auto; }
+.invitation-note p { font: 400 16px/1.85 var(--font-body); color: var(--editorial-muted); }
+.invitation-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 44px; margin-top: 24px; padding-bottom: 6px; border-bottom: 1px solid var(--paper-divider); font: 500 14px/1.5 var(--font-body); color: var(--ink); text-decoration: none; transition: border-color .3s ease; }
+.invitation-link span { font-size: 20px; color: var(--olive); transition: transform .3s ease; }
+.invitation-link:hover { border-color: var(--olive); }
+.invitation-link:hover span { transform: translate(3px, -3px); }
+.invitation-link:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+@media (max-width: 900px) { .invitation-note { width: 50%; } }
+@media (max-width: 700px) {
+  .invitation-content h2 { font-size: clamp(43px, 9vw, 64px); }
+  .invitation-note { width: 85%; }
+  .invitation-note p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invitation-link, .invitation-link span { transition: none; }
+  .invitation-link:hover span { transform: none; }
+}

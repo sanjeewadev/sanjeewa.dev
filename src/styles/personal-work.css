@@ -1,0 +1,44 @@
+/* Chapter 03 — the project archive. */
+.personal-work { background: var(--paper); color: var(--ink); scroll-margin-top: 24px; }
+.personal-work-inner { padding-top: clamp(72px, 9vw, 132px); padding-bottom: clamp(76px, 10vw, 150px); }
+.personal-work-kicker, .personal-project-index {
+  font: 400 11px/1.6 var(--font-mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+}
+.personal-work-kicker { margin-bottom: 24px; }
+.personal-work-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: clamp(32px, 5vw, 64px); }
+.personal-work-heading h2 { font: 400 clamp(48px, 5.5vw, 80px)/1.02 var(--font-editorial); letter-spacing: -.025em; }
+.personal-work-heading h2 em { color: var(--olive); font-weight: 400; }
+.personal-work-heading > p { max-width: 270px; font: 400 15px/1.8 var(--font-body); color: var(--editorial-muted); }
+.personal-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
+.personal-project {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: clamp(56px, 8vw, 112px); min-width: 0;
+  border: 1px solid var(--paper-divider); padding: clamp(20px, 2.5vw, 36px);
+  color: var(--ink); text-decoration: none;
+  transition: border-color .3s ease;
+}
+.personal-project-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.personal-project-image { width: 46%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-stone); }
+.personal-project-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+.personal-project-index { text-align: right; }
+.personal-project-bottom { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.personal-project-bottom h3 { font: italic 400 clamp(32px, 3.4vw, 48px)/1.1 var(--font-editorial); letter-spacing: -.015em; margin-bottom: 8px; }
+.personal-project-bottom p { font: 400 12px/1.6 var(--font-body); color: var(--editorial-muted); }
+.personal-project-arrow { font-size: 24px; line-height: 1; color: var(--olive); transition: transform .3s ease; }
+.personal-project:hover { border-color: var(--olive); }
+.personal-project:hover img { transform: scale(1.045); }
+.personal-project:hover .personal-project-arrow { transform: translate(3px, -3px); }
+.personal-project:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .personal-work-heading { flex-direction: column; align-items: start; gap: 20px; }
+  .personal-work-heading h2 { font-size: clamp(46px, 10vw, 64px); }
+  .personal-work-grid { grid-template-columns: 1fr; }
+  .personal-project { gap: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-project, .personal-project-image img, .personal-project-arrow { transition: none; }
+  .personal-project:hover img, .personal-project:hover .personal-project-arrow { transform: none; }
+}

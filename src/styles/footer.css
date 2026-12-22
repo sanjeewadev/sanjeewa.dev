@@ -1,178 +1,37 @@
-/* =========================================
-   THE COMPACT ENTERPRISE FOOTER
-   ========================================= */
-.site-footer {
-  background-color: var(--bg-pitch-black);
-  padding-top: 80px; /* Reduced padding because the layout is now shorter */
-  padding-bottom: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+/* Final signature — a compact editorial footer. */
+.site-footer { background: var(--paper); color: var(--ink); }
+.site-footer .footer-container { padding-bottom: 24px; }
+.footer-signature {
+  border-top: 1px solid var(--paper-divider);
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+  display: flex; align-items: end; justify-content: space-between; gap: 24px;
 }
-
-/* --- Main Grid (Brand + Links combined) --- */
-.footer-main-grid {
-  display: grid;
-  /* 4 Columns: 1st is twice as wide as the others to fit the paragraph text */
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 64px;
+.site-footer .footer-logo {
+  display: inline-block; font: italic 400 clamp(54px, 7vw, 88px)/1 var(--font-editorial);
+  letter-spacing: -.045em; color: var(--ink); text-decoration: none;
 }
-
-/* Brand Column Styling */
-.footer-brand-column {
-  max-width: 380px;
+.site-footer .footer-tagline { margin-top: 12px; font: 400 14px/1.6 var(--font-body); color: var(--editorial-muted); }
+.footer-return, .footer-index a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: var(--ink); text-decoration: none; font: 500 12px/1.5 var(--font-body);
+  transition: color .2s ease;
 }
-
-.footer-logo {
-  font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--text-light-main);
-  text-decoration: none;
-  margin-bottom: 16px;
-  letter-spacing: -0.5px;
+.footer-return span, .footer-index a span { color: var(--olive); }
+.footer-return:hover, .footer-index a:hover { color: var(--olive); text-decoration: underline; text-underline-offset: 4px; }
+.footer-index { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-bottom: 12px; }
+.footer-index nav { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 2vw, 30px); }
+.site-footer .footer-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
+  border-top: 1px solid var(--paper-divider); padding-top: 20px;
+  color: var(--editorial-muted); font: 400 11px/1.6 var(--font-mono);
 }
-
-.footer-tagline {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-light-muted);
+.site-footer a:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .footer-signature { flex-direction: column; align-items: start; gap: 12px; }
+  .site-footer .footer-logo { font-size: clamp(52px, 12vw, 72px); }
+  .footer-index { flex-direction: column; }
 }
-
-/* Link Columns Styling */
-.footer-heading {
-  color: var(--text-light-main);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 24px;
-}
-
-.footer-link {
-  display: block;
-  color: var(--text-light-muted);
-  text-decoration: none;
-  font-size: 15px;
-  margin-bottom: 16px;
-  transition:
-    color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.footer-link:hover {
-  color: var(--text-light-main);
-  transform: translateX(4px);
-}
-
-/* --- Bottom Bar --- */
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 32px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 14px;
-}
-
-.copyright {
-  margin: 0;
-  color: var(--text-light-muted);
-}
-
-.location-text {
-  color: var(--text-light-muted);
-}
-
-.footer-meta {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-/* --- THE NEW ROUND BLUE BUTTON --- */
-.back-to-top-btn {
-  background-color: var(--accent-brand); /* Electric Blue */
-  color: #ffffff;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  box-shadow: 0 4px 16px rgba(40, 85, 217, 0.14); /* Soft blue glow */
-  padding: 0;
-}
-
-.back-to-top-btn svg {
-  width: 20px;
-  height: 20px;
-  transition: transform var(--transition-fast);
-}
-
-.back-to-top-btn:hover {
-  background-color: var(--accent-brand-hover);
-  box-shadow: 0 6px 20px rgba(40, 85, 217, 0.22);
-}
-
-/* Hovering makes the arrow point up playfully */
-.back-to-top-btn:hover svg {
-  transform: translateY(-3px);
-}
-
-/* --- Mobile Fixes --- */
-@media (max-width: 1000px) {
-  .footer-main-grid {
-    grid-template-columns: 1fr 1fr; /* Changes to a 2x2 grid on tablets */
-    gap: 48px;
-  }
-
-  /* Make the brand span across the whole top on tablets */
-  .footer-brand-column {
-    grid-column: 1 / -1;
-    max-width: 500px;
-    margin-bottom: 16px;
-  }
-}
-
-@media (max-width: 768px) {
-  .site-footer {
-    padding-top: 64px;
-  }
-
-  /* Stacks the bottom bar vertically */
-  .footer-bottom {
-    flex-direction: column-reverse; /* Puts copyright at the very bottom */
-    align-items: flex-start;
-    gap: 32px;
-  }
-
-  .footer-meta {
-    width: 100%;
-    justify-content: space-between; /* Pushes the location left and button right */
-  }
-}
-
-@media (max-width: 500px) {
-  .footer-main-grid {
-    grid-template-columns: 1fr; /* Stacks everything on small phones */
-    gap: 40px;
-  }
-}
-
-/* =========================================
-   12. ACCESSIBILITY (Keyboard Navigation)
-   ========================================= */
-.footer-link:focus-visible,
-.back-to-top-btn:focus-visible,
-.footer-logo:focus-visible {
-  outline: 2px solid var(--accent-brand);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-.back-to-top-btn:focus-visible {
-  border-radius: 50%; /* Keeps the outline round for the button */
+@media (prefers-reduced-motion: reduce) {
+  .footer-return, .footer-index a { transition: none; }
 }

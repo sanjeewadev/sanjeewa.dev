@@ -1,0 +1,85 @@
+/* Chapter 02 — personal introduction. */
+.personal-intro {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-margin-top: 24px;
+}
+.intro-inner {
+  padding-top: clamp(76px, 10vw, 150px);
+  padding-bottom: clamp(76px, 10vw, 150px);
+}
+.intro-kicker, .intro-portrait figcaption {
+  font: 400 11px/1.6 var(--font-mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+}
+.intro-kicker { margin-bottom: clamp(24px, 4vw, 48px); }
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 36px);
+  align-items: center;
+}
+.intro-portrait { grid-column: 1 / 6; margin: 0; }
+.intro-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1);
+  background: var(--paper-stone);
+}
+.intro-portrait figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+}
+.intro-copy { grid-column: 7 / 12; max-width: 490px; }
+.intro-copy h2 {
+  font: 400 clamp(48px, 5.5vw, 80px)/1.02 var(--font-editorial);
+  letter-spacing: -.025em;
+  margin-bottom: 30px;
+}
+.intro-copy h2 em { color: var(--olive); font-weight: 400; }
+.intro-copy > p:not(.intro-signature), .intro-more p {
+  font: 400 16px/1.85 var(--font-body);
+  color: var(--editorial-muted);
+  margin-bottom: 18px;
+}
+.intro-copy .intro-signature {
+  font: italic 400 34px/1.2 var(--font-editorial);
+  color: var(--olive);
+  margin: 24px 0 32px;
+}
+.intro-more { border-top: 1px solid var(--paper-divider); }
+.intro-more summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  font: 500 13px/1.5 var(--font-body);
+  color: var(--ink);
+}
+.intro-more summary::-webkit-details-marker { display: none; }
+.intro-more summary span { font-size: 20px; color: var(--olive); }
+.intro-more[open] summary span { transform: rotate(45deg); }
+.intro-more summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+.intro-more p { padding-top: 8px; }
+@media (max-width: 900px) {
+  .intro-copy { grid-column: 7 / -1; }
+  .intro-portrait { grid-column: 1 / 6; }
+}
+@media (max-width: 700px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+  .intro-portrait, .intro-copy { grid-column: 1; }
+  .intro-portrait { max-width: 420px; }
+  .intro-copy h2 { font-size: clamp(46px, 10vw, 64px); }
+  .intro-copy > p:not(.intro-signature), .intro-more p { font-size: 15px; }
+}
