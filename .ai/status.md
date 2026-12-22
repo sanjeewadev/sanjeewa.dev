@@ -1,7 +1,7 @@
 # Current status — 2026-12-22
 
-Chat 1: repository foundation. Existing dev and main both start at efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d; deploy remains separate. Existing website preserved in Git history and main. Documentation only; no design, route, dependency or configuration changes.
+Chats 1–3: foundation, editorial visual identity and combined A/B navigation design approved. Chat 4: implemented paper/ink/olive tokens, IBM Plex Mono, editorial wordmark, numbered navigation, responsive inline mobile index, focus and Escape behavior. Header is non-sticky. About and Work temporarily link to existing homepage sections until standalone pages are built. Legacy commercial content and CSS tokens retained; legacy hero top spacing may need adjustment during page redesign.
 
-Existing CI runs npm ci, lint and build on dev pushes and main pull requests using Node 22. Legacy scripts/check-site.mjs covers commercial data and enquiry behavior; revisit when retiring those features.
+Owner explicitly requested clearing generated AGENTS.md and waiving installed-doc prerequisite; Next.js may regenerate it. No dependency or deployment changes. CI configured; runtime, responsive and accessibility verification pending.
 
-Next: Chat 2, global visual identity (discussion and approval before implementation). Reference: https://www.fdeux.re/services — book-like editorial feel, not a copy. Advanced animations deferred. Clever Fennec repository parked and out of scope.
+Next: Chat 5 — hero creative direction. Main and deploy must remain unchanged.

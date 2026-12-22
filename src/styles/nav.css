@@ -1,257 +1,104 @@
-/* =========================================
-   THE DYNAMIC GLASS NAVIGATION
-   ========================================= */
-
-/* --- 1. DEFAULT STATE (Transparent at the Top) --- */
+/* Editorial navigation — normal document flow, no glass or sales CTA. */
 .main-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background-color: transparent;
-  border-bottom: 1px solid transparent;
-  padding: 24px 0;
-  transition: all var(--transition-smooth);
-}
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.nav-brand {
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text-dark-main);
-  text-decoration: none;
-  letter-spacing: -0.5px;
-  transition: color var(--transition-fast);
   position: relative;
-  z-index: 1001; /* Keeps logo above mobile menu */
+  z-index: 100;
+  background: var(--paper);
+  color: var(--ink);
 }
-
-/* Desktop Links */
-.desktop-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-}
-
-.desktop-links a {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-dark-muted);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color var(--transition-fast);
-}
-
-.desktop-links a:hover {
-  color: var(--accent-brand);
-}
-
-.btn-brand-small {
-  background-color: var(--accent-brand);
-  color: #ffffff;
-  padding: 12px 24px;
-  border-radius: 100px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all var(--transition-fast);
-}
-
-.btn-brand-small:hover {
-  background-color: var(--accent-brand-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(40, 85, 217, 0.16);
-}
-
-/* --- 2. SCROLLED STATE (Glassmorphism) --- */
-.main-nav.nav-scrolled {
-  background-color: rgba(252, 251, 248, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--accent-line-dark);
-  padding: 16px 0;
-}
-
-/* --- 3. MOBILE MENU BUTTON (The "X" Animation) --- */
-.mobile-toggle {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  z-index: 1001; /* Must stay above the full-screen menu */
-
-  /* Make the button a large, easy-to-tap square */
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  margin-right: -12px;
-
-  /* Flexbox to center the lines perfectly */
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 6px; /* Perfect spacing between the lines */
-}
-
-.hamburger-line {
-  display: block;
-  width: 24px; /* Explicit width so it never shrinks */
-  height: 2px;
-  background-color: var(--text-dark-main);
-  border-radius: 4px;
-  transition: all 0.4s cubic-bezier(0.77, 0.2, 0.05, 1); /* Apple-style smooth snap */
-  transform-origin: center;
-}
-
-/* When the menu is open, animate the lines into an "X" */
-.main-nav.menu-open .hamburger-line:nth-child(1) {
-  /* Moves the top line down 8px and rotates it */
-  transform: translateY(8px) rotate(45deg);
-}
-
-.main-nav.menu-open .hamburger-line:nth-child(2) {
-  opacity: 0;
-  transform: scale(0.2);
-}
-
-.main-nav.menu-open .hamburger-line:nth-child(3) {
-  /* Moves the bottom line up 8px and rotates it */
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* --- 4. FULL SCREEN SLIDE-IN MENU --- */
-.mobile-menu {
-  position: fixed; /* Changed from absolute to fixed */
-  top: 0;
-  right: -100vw; /* Hidden completely to the right */
-  width: 100vw; /* Takes up the whole screen width */
-  height: 100vh; /* Takes up the whole screen height */
-  background-color: var(--bg-pure-white);
-  z-index: 999; /* Sits right below the logo and hamburger button */
-
-  /* Flexbox to perfectly center the links in the middle of the screen */
+.main-nav .nav-container {
+  min-height: 80px;
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  transition: right 0.6s cubic-bezier(0.77, 0.2, 0.05, 1); /* Premium slide effect */
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
 }
-
-/* When active, slide all the way to the left */
-.mobile-menu.is-open {
-  right: 0;
-}
-
-.mobile-menu-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px; /* Increased gap for better touch targets */
-  width: 100%;
-  padding: 0 32px;
-}
-
-.mobile-link {
-  font-family: var(--font-heading);
-  font-size: 32px; /* Much larger for full-screen feel */
-  font-weight: 700;
-  color: var(--text-dark-main);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.mobile-link:hover {
-  color: var(--accent-brand);
-}
-
-/* Helper class to stop the background website from scrolling when menu is open */
-body.no-scroll {
-  overflow: hidden;
-}
-
-/* Mobile Breakpoint */
-@media (max-width: 1050px) {
-  .desktop-links,
-  .desktop-cta {
-    display: none;
-  }
-  .mobile-toggle {
-    display: flex; /* Changed from block to flex for the hamburger lines */
-  }
-}
-
-/* Clear service grouping and compact customer navigation. */
-.nav-container { gap: 20px; }
-.nav-brand, .desktop-cta { flex-shrink: 0; }
-.desktop-links { gap: clamp(17px,2.4vw,32px); }
-.desktop-links a, .nav-services summary { font-size: 13px; letter-spacing: .025em; text-transform: none; white-space: nowrap; }
-.nav-services { position: relative; }
-.nav-services summary {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  list-style: none;
-  cursor: pointer;
-  color: var(--text-dark-muted);
-  font-weight: 600;
-}
-.nav-services summary::-webkit-details-marker { display: none; }
-.nav-services[open] summary, .nav-services summary:hover { color: var(--accent-brand); }
-.nav-services[open] summary svg { transform: rotate(180deg); }
-.nav-services-panel {
+.main-nav .nav-container::after {
+  content: "";
   position: absolute;
-  top: calc(100% + 18px);
-  left: -18px;
-  display: grid;
-  min-width: 235px;
-  gap: 2px;
-  padding: 9px;
-  border: 1px solid var(--accent-line-dark);
-  border-radius: 14px;
-  background: var(--bg-pure-white);
-  box-shadow: 0 14px 40px rgba(22,24,29,.12);
+  bottom: 0;
+  left: var(--container-padding);
+  right: var(--container-padding);
+  border-bottom: 1px solid var(--paper-divider);
 }
-.nav-services-panel a { padding: 12px; border-radius: 8px; color: var(--text-dark-main); }
-.nav-services-panel a:hover { background: var(--accent-brand-soft); }
-.main-nav :focus-visible { outline: 2px solid var(--accent-brand); outline-offset: 4px; }
-.mobile-menu { visibility: hidden; }
-.mobile-menu.is-open { visibility: visible; }
-@media (min-width: 1051px) { .mobile-menu { display: none; } }
-@media (max-width: 1050px) {
-  .main-nav.menu-open { background: var(--bg-pure-white); border-bottom-color: var(--accent-line-dark); }
-  .mobile-menu {
-    position: absolute;
-    inset: 100% 0 auto;
-    width: 100%;
-    height: auto;
-    max-height: calc(100dvh - 100px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    display: block;
-    border-bottom: 1px solid var(--accent-line-dark);
-    box-shadow: 0 18px 38px rgba(22,24,29,.08);
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity .18s ease, transform .18s ease, visibility .18s;
-    pointer-events: none;
+.main-nav .nav-brand {
+  font-family: var(--font-editorial);
+  font-size: 35px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.main-nav .desktop-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
+.main-nav nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 12px 0;
+}
+.main-nav nav sup {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--editorial-muted);
+  align-self: flex-start;
+  line-height: 1;
+}
+.main-nav .desktop-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--olive);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.main-nav nav a:hover, .main-nav nav a[aria-current] { color: var(--olive); }
+.main-nav .desktop-links a:hover::after, .main-nav .desktop-links a[aria-current]::after { transform: scaleX(1); }
+.main-nav :focus-visible { outline: 2px solid var(--olive); outline-offset: 5px; }
+.main-nav .mobile-toggle, .main-nav .mobile-menu { display: none; }
+@media (max-width: 700px) {
+  .main-nav .nav-container { min-height: 68px; }
+  .main-nav .nav-brand { font-size: 31px; }
+  .main-nav .desktop-links { display: none; }
+  .main-nav .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 13px var(--font-body);
+    cursor: pointer;
   }
-  .mobile-menu.is-open { opacity: 1; transform: none; pointer-events: auto; }
-  .mobile-menu-inner { align-items: stretch; gap: 0; padding: 12px var(--container-padding) 24px; max-width: 640px; margin-inline: auto; }
-  .mobile-link { font-size: 21px; padding: 12px 0; border-bottom: 1px solid var(--accent-line-dark); }
-  .mobile-services { display: grid; gap: 2px; padding: 12px 0 15px; border-bottom: 1px solid var(--accent-line-dark); }
-  .mobile-services > p { color: var(--text-dark-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
-  .mobile-service-link { display: block; padding: 8px 0; color: var(--text-dark-main); font-size: 17px; font-weight: 600; text-decoration: none; }
-  .mobile-service-link:hover { color: var(--accent-brand); }
-  .mobile-contact { margin-top: 20px; min-height: 48px; }
+  .nav-menu-icon { display: grid; gap: 5px; width: 22px; }
+  .nav-menu-icon i { display: block; height: 1px; background: currentColor; }
+  .main-nav .mobile-menu:not([hidden]) {
+    display: grid;
+    padding: 12px var(--container-padding) 24px;
+    border-bottom: 1px solid var(--paper-divider);
+  }
+  .main-nav .mobile-menu a {
+    font-family: var(--font-editorial);
+    font-size: 29px;
+    font-weight: 400;
+    min-height: 48px;
+    border-bottom: 1px solid var(--paper-divider);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .main-nav, .main-nav *, .mobile-menu { transition: none !important; }
+  .main-nav .desktop-links a::after { transition: none; }
 }

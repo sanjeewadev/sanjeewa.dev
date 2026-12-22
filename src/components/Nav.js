@@ -2,102 +2,74 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const services = [
-  { href: "/#services", label: "Website Development" },
-  { href: "/website-management", label: "Website Management" },
-  { href: "/#maintenance", label: "Website Maintenance" },
-];
-
 const links = [
-  { href: "/industries", label: "Industries" },
-  { href: "/#work", label: "Work" },
-  { href: "/#packages", label: "Pricing" },
-  { href: "/#about", label: "About" },
+  { href: "/", label: "Home", number: "01" },
+  { href: "/#about", label: "About", number: "02" },
+  { href: "/#work", label: "Work", number: "03" },
+  { href: "/contact", label: "Contact", number: "04" },
 ];
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const servicesMenu = useRef(null);
-  const mobileToggle = useRef(null);
+  const [location, setLocation] = useState("");
+  const toggle = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const sync = () => setLocation(window.location.pathname + window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("no-scroll", menuOpen);
-    return () => document.body.classList.remove("no-scroll");
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 1051px)");
-    const onResize = (event) => {
-      if (event.matches) setMenuOpen(false);
-      else if (servicesMenu.current) servicesMenu.current.open = false;
-    };
-    const onPointerDown = (event) => {
-      const menu = servicesMenu.current;
-      if (menu?.open && !menu.contains(event.target)) menu.open = false;
-    };
-    const onKeyDown = (event) => {
-      if (event.key !== "Escape") return;
-      const menu = servicesMenu.current;
-      if (menu?.open) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      }
-      if (menuOpen) {
+    if (!menuOpen) return;
+    const media = window.matchMedia("(min-width: 701px)");
+    const resize = (event) => { if (event.matches) setMenuOpen(false); };
+    const key = (event) => {
+      if (event.key === "Escape") {
         setMenuOpen(false);
-        mobileToggle.current?.focus();
+        toggle.current?.focus();
       }
     };
-    desktop.addEventListener("change", onResize);
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
+    const outside = (event) => {
+      if (!header.current?.contains(event.target)) setMenuOpen(false);
+    };
+    media.addEventListener("change", resize);
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
     return () => {
-      desktop.removeEventListener("change", onResize);
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
+      media.removeEventListener("change", resize);
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
     };
   }, [menuOpen]);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-    if (servicesMenu.current) servicesMenu.current.open = false;
-  };
+  const close = () => setMenuOpen(false);
+  const renderLinks = () => links.map(({ href, label, number }) => {
+    const active = location === href || (href === "/#work" && /-case-study\/?$/.test(location));
+    return (
+      <a href={href} key={href} onClick={close} aria-current={active ? (href.includes("#") ? "location" : "page") : undefined}>
+        <span>{label}</span><sup aria-hidden="true">{number}</sup>
+      </a>
+    );
+  });
 
   return (
-    <header className={`main-nav${scrolled ? " nav-scrolled" : ""}${menuOpen ? " menu-open" : ""}`} id="mainNav">
+    <header ref={header} className="main-nav" id="mainNav">
       <div className="container nav-container">
-        <a href="/" className="nav-brand" aria-label="Sanjeewa.dev Homepage" onClick={closeMenu}>Sanjeewa<span className="text-brand">.dev</span></a>
-        <nav className="nav-links desktop-links" aria-label="Main navigation">
-          <details className="nav-services" ref={servicesMenu} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}>
-            <summary>Services <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
-            <div className="nav-services-panel">
-              {services.map(({ href, label }) => <a href={href} key={href} onClick={closeMenu}>{label}</a>)}
-            </div>
-          </details>
-          {links.map(({ href, label }) => <a href={href} key={href} onClick={closeMenu}>{label}</a>)}
-        </nav>
-        <div className="nav-cta desktop-cta"><a href="/contact" className="btn-brand-small" onClick={closeMenu}>Let&apos;s Talk ↗</a></div>
-        <button ref={mobileToggle} className="mobile-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-controls="mobileNavigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} type="button">
-          <span className="hamburger-line"></span><span className="hamburger-line"></span><span className="hamburger-line"></span>
+        <a href="/" className="nav-brand" aria-label="Sanjeewa — home" onClick={close}>sanjeewa.</a>
+        <nav className="nav-links desktop-links" aria-label="Main navigation">{renderLinks()}</nav>
+        <button ref={toggle} className="mobile-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobileNavigation" onClick={() => setMenuOpen(open => !open)}>
+          <span>{menuOpen ? "Close" : "Index"}</span>
+          <span className="nav-menu-icon" aria-hidden="true"><i /><i /></span>
         </button>
       </div>
-      <div id="mobileNavigation" className={`mobile-menu${menuOpen ? " is-open" : ""}`} inert={!menuOpen} aria-hidden={!menuOpen}>
-        <nav className="mobile-menu-inner" aria-label="Mobile navigation">
-          <div className="mobile-services">
-            <p>Services</p>
-            {services.map(({ href, label }) => <a href={href} key={href} className="mobile-service-link" onClick={closeMenu}>{label}</a>)}
-          </div>
-          {links.map(({ href, label }) => <a href={href} key={href} className="mobile-link" onClick={closeMenu}>{label}</a>)}
-          <a href="/contact" className="btn-brand mobile-contact" onClick={closeMenu}>Let&apos;s Talk ↗</a>
-        </nav>
-      </div>
+      <nav id="mobileNavigation" className="mobile-menu" aria-label="Mobile navigation" hidden={!menuOpen}>{renderLinks()}</nav>
     </header>
   );
 }
