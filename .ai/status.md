@@ -23,3 +23,5 @@ Chat 19: removed remaining legacy commercial homepage markup and unused imports;
 Next: owner visual review, then About, Work and Contact pages, legacy URL migration and launch QA. Main and deploy must remain unchanged.
 
 QA follow-up: CI run 90 passed lint and compilation but failed static prerender due to Footer new Date() with Cache Components. Replaced runtime year with fixed 2026 copyright; new CI required. npm ci also reported 8 vulnerabilities (7 moderate, 1 critical); dependency audit/remediation remains a launch blocker, no unapproved upgrades.
+
+Owner visual refinement: replaced decorative homepage heading typography with Inter medium, reduced responsive heading sizes, removed heading italics while retaining olive accents, serif signature and wordmark. No layout/content changes. CI and visual review pending.
