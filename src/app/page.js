@@ -1,6 +1,5 @@
 import "@/styles/home.css";
 import ScrollReveal from "@/components/ScrollReveal";
-import Image from "next/image";
 import Link from "next/link";
 import { industries, getIndustryTemplates } from "@/data/industries";
 import { websitePackages } from "@/data/websitePackages";
@@ -8,6 +7,7 @@ import { siteFaq } from "@/data/siteFaq";
 import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePreview";
 import "@/styles/templates.css";
 import "@/styles/home-journey.css";
+import "@/styles/prologue.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -57,28 +57,21 @@ export default function Home() {
       <main className="hybrid-site">
               
       
-              <section className="hero-split-modern journey-hero" aria-labelledby="home-title">
-          <div className="container hero-split-grid">
-            <div className="hero-split-content">
-              <p className="hero-kicker">INDEPENDENT WEB DEVELOPER · WORKING WORLDWIDE</p>
-              <h1 id="home-title" className="hero-title-split">
-                Professional websites built around <span className="editorial-accent">your business.</span>
+              <section className="personal-prologue" aria-labelledby="home-title">
+          <div className="container prologue-inner">
+            <div className="prologue-content">
+              <p className="prologue-kicker">An unfinished story / 01</p>
+              <h1 id="home-title" className="prologue-title">
+                <span className="prologue-name">Sanjeewa.</span>
+                <span>Always curious.</span>
+                <em>Always becoming.</em>
               </h1>
-              <p className="hero-description-split text-dark-muted">
-                I design, develop and launch websites that help businesses earn trust and make it easier for customers to get in touch. With easy content management and ongoing technical care when you need it.
-              </p>
-              <div className="hero-actions-split">
-                <Link href="/contact" className="btn-brand">Discuss Your Website <span aria-hidden="true">↗</span></Link>
-                <Link href="/industries" className="journey-secondary">Explore Industries <span aria-hidden="true">→</span></Link>
-              </div>
-              <p className="hero-service-note text-dark-muted">Already have a website? <a href="/#maintenance">Explore ongoing care →</a></p>
+              <p className="prologue-description">A personal collection of experiences, ideas and things I&apos;ve brought to life along the way.</p>
             </div>
-            <figure className="journey-hero-visual">
-              <div className="journey-hero-image">
-                <Image src="/assets/hero/premium-website-design-for-creative-studios.webp" alt="Editorial presentation of professional website design" fill sizes="(max-width: 900px) 90vw, 45vw" loading="eager" fetchPriority="high" />
-              </div>
-              <figcaption><span>DESIGN / DEVELOPMENT / CARE</span><span>Built with purpose.</span></figcaption>
-            </figure>
+            <div className="prologue-bottom">
+              <p>A story still being written.</p>
+              <a href="#about">Explore <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </section>
 
