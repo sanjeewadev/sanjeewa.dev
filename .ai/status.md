@@ -6,4 +6,6 @@ Owner explicitly requested clearing generated AGENTS.md and waiving installed-do
 
 Chats 5–6: Option A opening chapter approved and implemented. Typography-only prologue replaces commercial hero; responsive twelve-column composition, paper background, scroll link to existing About section. Existing hero image asset retained; legacy sections, SEO and CSS retained pending later migration. No advanced animations. Runtime verification pending.
 
-Next: Chat 7 — personal introduction design. Main and deploy must remain unchanged.
+Chats 7–8: combined A/B introduction approved and implemented directly after the prologue. Existing real portrait, grayscale editorial treatment, personal copy, typographic signature and responsive layout. Existing About anchor retained; More about me uses native disclosure temporarily until dedicated About page exists. Existing education and location facts retained without inventing credentials. Legacy commercial sections remain unchanged. Runtime QA pending.
+
+Next: Chat 9 — selected work design. Main and deploy must remain unchanged.

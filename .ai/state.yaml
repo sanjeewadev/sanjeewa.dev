@@ -2,8 +2,8 @@ project: sanjeewa.dev
 branch: dev
 legacy_baseline: efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d
 phase: homepage
-completed_chat: 6
-next_chat: 7
-next_task: Personal introduction design
+completed_chat: 8
+next_chat: 9
+next_task: Selected work design
 design_approved: true
 launch_approved: false

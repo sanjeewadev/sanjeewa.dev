@@ -8,6 +8,7 @@ import { BrowserBar, WebsitePreview } from "@/components/templates/WebsitePrevie
 import "@/styles/templates.css";
 import "@/styles/home-journey.css";
 import "@/styles/prologue.css";
+import "@/styles/personal-intro.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -71,6 +72,28 @@ export default function Home() {
             <div className="prologue-bottom">
               <p>A story still being written.</p>
               <a href="#about">Explore <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="personal-intro" aria-labelledby="personal-intro-title">
+          <div className="container intro-inner">
+            <p className="intro-kicker">02 / A little about me</p>
+            <div className="intro-grid">
+              <figure className="intro-portrait">
+                <img src="/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp" alt="Portrait of Sanjeewa Vipula Kumara" loading="lazy" decoding="async" />
+                <figcaption><span>Fig. 01 — Sanjeewa</span><span>Sri Lanka</span></figcaption>
+              </figure>
+              <div className="intro-copy">
+                <h2 id="personal-intro-title">More than<br /><em>what I do.</em></h2>
+                <p>I&apos;m Sanjeewa, an independent web developer based in Sri Lanka, with a curiosity for design, technology and the process of creating something meaningful.</p>
+                <p>This is a little space for my journey, beyond the work itself.</p>
+                <p className="intro-signature">Sanjeewa.</p>
+                <details className="intro-more">
+                  <summary>More about me <span aria-hidden="true">+</span></summary>
+                  <p>My technical foundation includes Software Engineering studies at Cardiff Metropolitan University. I work remotely with clients worldwide, bringing ideas to life through design and development.</p>
+                </details>
+              </div>
             </div>
           </div>
         </section>
@@ -414,37 +437,7 @@ export default function Home() {
                   </section>
       
          
-                  <section id="about" className="container section-about">
-                      <div className="about-grid">
-                          <div className="about-visual scroll-fade-up">
-                              <img src="/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp" alt="Sanjeewa Vipula Kumara - Freelance Web Developer for Small Businesses" className="profile-img" loading="lazy" />
-                          </div>
-                          
-                          <div className="about-content">
-                              <div className="about-header">
-                                  <p className="section-kicker text-dark-muted">09 // YOUR DEVELOPER</p>
-                                  <h2 className="scroll-fade-up delay-150 about-title">The partner <br /><span className="editorial-accent text-editorial-ink">behind your growth.</span></h2>
-                              </div>
-                              <div className="about-text scroll-fade-up delay-300">
-                                  <p>Hi, I’m Sanjeewa—an independent web developer based in Sri Lanka, working remotely with clients worldwide. I build professional, reliable websites for people who care about how their business looks, feels, and works online.</p>
-                                  
-                                  <p>You do not need to speak tech to work with me. I keep the process clear, collaborative, and straightforward: I listen first, explain decisions in plain language, and make sure you always know what is happening next. My technical foundation includes Software Engineering studies at <strong className="text-dark-main">Cardiff Metropolitan University</strong>, but my job is to make the web side of your business feel easier.</p>
-
-                                  <div className="best-fit-block">
-                                      <span className="credential-label">Who I work best with</span>
-                                      <p>Service businesses and creative professionals, including landscaping companies, makeup artists and dental practices. I also work with other businesses that need a professional, customer-focused website.</p>
-                                  </div>
-
-                                  <div className="about-credentials" aria-label="Developer highlights">
-                                      <div><span className="credential-label">Focus</span><strong>Web Development</strong></div>
-                                      <div><span className="credential-label">Also</span><strong>Monthly Maintenance</strong></div>
-                                      <div><span className="credential-label">Based in</span><strong>Sri Lanka • Worldwide</strong></div>
-                                  </div>
-
-                              </div>
-                          </div>
-                      </div>
-                  </section>
+                  
       
                   
                   <section id="faq" className="container section-faq" aria-labelledby="home-faq-title">
