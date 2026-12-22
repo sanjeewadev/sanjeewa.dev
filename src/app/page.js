@@ -11,6 +11,7 @@ import "@/styles/prologue.css";
 import "@/styles/personal-intro.css";
 import "@/styles/personal-work.css";
 import "@/styles/personal-studio.css";
+import "@/styles/personal-beyond.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -147,6 +148,20 @@ export default function Home() {
                 </div>
                 <figcaption><span>Fig. 02 — Clever Fennec Studio</span><span>A new chapter</span></figcaption>
               </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="beyond" className="personal-beyond" aria-labelledby="personal-beyond-title">
+          <div className="container beyond-inner">
+            <p className="beyond-kicker">05 / Beyond the screen</p>
+            <div className="beyond-grid">
+              <h2 id="personal-beyond-title">Life isn&apos;t all<br />about <em>technology.</em></h2>
+              <div className="beyond-reflection">
+                <p>There is inspiration in the ordinary, if we take the time to notice it.</p>
+                <p>There is always something new to discover, another perspective to consider, and more to learn.</p>
+                <p className="beyond-note">Stay curious.</p>
+              </div>
             </div>
           </div>
         </section>

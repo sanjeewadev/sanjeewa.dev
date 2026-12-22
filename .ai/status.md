@@ -12,4 +12,6 @@ Chats 9–10: Option A project archive approved and implemented immediately afte
 
 Chats 11–12: combined A/B studio story implemented after selected work. Founder narrative, warm paper composition, original wordmark copied from Clever Fennec dev public/brand/clever-fennec-wordmark.svg, external studio link and responsive layout. No changes to studio repository. Legacy sections unchanged; runtime QA pending.
 
-Next: Chat 13 — Beyond the Screen design. Main and deploy must remain unchanged.
+Chats 13–14: Beyond the Screen combined A/B direction implemented as a typography-led reflection immediately after studio story. Genuine personal photos and factual interests await owner input; no stock imagery, invented experiences or empty gallery placeholders. Responsive gallery CSS prepared for future owner-approved photos. Legacy sections unchanged; runtime QA pending.
+
+Next: Chat 15 — closing contact design. Main and deploy must remain unchanged.
