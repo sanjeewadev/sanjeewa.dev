@@ -24,7 +24,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Sanjeewa Vipula Kumara</p>
+          <p>&copy; 2026 Sanjeewa Vipula Kumara</p>
           <p>Based in Sri Lanka</p>
         </div>
       </div>

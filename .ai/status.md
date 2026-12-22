@@ -21,3 +21,5 @@ Chats 17–18: combined A/B compact editorial footer implemented globally. Itali
 Chat 19: removed remaining legacy commercial homepage markup and unused imports; six personal chapters remain in order. Homepage metadata and Person schema updated; obsolete service/FAQ schema removed. Known links from legacy industry and management pages to removed pricing/maintenance anchors now point to relevant existing contact inquiries. Legacy routes, data, CSS and assets preserved for migration. Source review completed; CI and browser QA remain pending. Homepage ready for owner visual review, not launch.
 
 Next: owner visual review, then About, Work and Contact pages, legacy URL migration and launch QA. Main and deploy must remain unchanged.
+
+QA follow-up: CI run 90 passed lint and compilation but failed static prerender due to Footer new Date() with Cache Components. Replaced runtime year with fixed 2026 copyright; new CI required. npm ci also reported 8 vulnerabilities (7 moderate, 1 critical); dependency audit/remediation remains a launch blocker, no unapproved upgrades.
