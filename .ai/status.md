@@ -10,4 +10,6 @@ Chats 7–8: combined A/B introduction approved and implemented directly after t
 
 Chats 9–10: Option A project archive approved and implemented immediately after personal introduction. Two outlined editorial cards use existing ElinaPix and DJ Christerna assets and case-study routes; responsive grid, restrained hover and keyboard focus. Work anchor retained. All-work link deferred until dedicated Work page exists. Other legacy sections unchanged. Runtime QA pending.
 
-Next: Chat 11 — Clever Fennec story design. Main and deploy must remain unchanged.
+Chats 11–12: combined A/B studio story implemented after selected work. Founder narrative, warm paper composition, original wordmark copied from Clever Fennec dev public/brand/clever-fennec-wordmark.svg, external studio link and responsive layout. No changes to studio repository. Legacy sections unchanged; runtime QA pending.
+
+Next: Chat 13 — Beyond the Screen design. Main and deploy must remain unchanged.

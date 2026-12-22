@@ -1,0 +1,36 @@
+/* Chapter 04 — a studio of my own. */
+.personal-studio { background: var(--paper); color: var(--ink); }
+.studio-inner { padding-top: clamp(72px, 9vw, 132px); padding-bottom: clamp(76px, 10vw, 150px); }
+.studio-kicker, .studio-visual figcaption {
+  font: 400 11px/1.6 var(--font-mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: var(--editorial-muted);
+}
+.studio-kicker { margin-bottom: clamp(28px, 4vw, 48px); }
+.studio-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 36px); align-items: center; }
+.studio-copy { grid-column: 1 / 7; max-width: 550px; }
+.studio-copy h2 { font: 400 clamp(48px, 5.5vw, 80px)/1.02 var(--font-editorial); letter-spacing: -.025em; margin-bottom: 30px; }
+.studio-copy h2 em { color: var(--olive); font-weight: 400; }
+.studio-copy p { max-width: 430px; font: 400 16px/1.85 var(--font-body); color: var(--editorial-muted); margin-bottom: 18px; }
+.studio-link { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; margin-top: 16px; border-bottom: 1px solid var(--paper-divider); color: var(--ink); text-decoration: none; font: 500 13px/1.5 var(--font-body); }
+.studio-link span { color: var(--olive); font-size: 18px; transition: transform .3s ease; }
+.studio-link:hover span { transform: translate(3px, -3px); }
+.studio-link:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
+.studio-visual { grid-column: 8 / -1; margin: 0; }
+.studio-brand-panel { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 12%; background: var(--paper-stone); }
+.studio-brand-panel img { display: block; width: 100%; max-width: 300px; height: auto; }
+.studio-brand-panel > span { font: 400 10px/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; color: var(--editorial-muted); }
+.studio-visual figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; }
+@media (max-width: 900px) { .studio-visual { grid-column: 7 / -1; } }
+@media (max-width: 700px) {
+  .studio-grid { grid-template-columns: 1fr; gap: 40px; }
+  .studio-copy, .studio-visual { grid-column: 1; }
+  .studio-copy h2 { font-size: clamp(46px, 10vw, 64px); }
+  .studio-copy p { font-size: 15px; }
+  .studio-visual { max-width: 420px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-link span { transition: none; }
+  .studio-link:hover span { transform: none; }
+}

@@ -10,6 +10,7 @@ import "@/styles/home-journey.css";
 import "@/styles/prologue.css";
 import "@/styles/personal-intro.css";
 import "@/styles/personal-work.css";
+import "@/styles/personal-studio.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -125,6 +126,27 @@ export default function Home() {
                   </div>
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="studio" className="personal-studio" aria-labelledby="personal-studio-title">
+          <div className="container studio-inner">
+            <p className="studio-kicker">04 / Something of my own</p>
+            <div className="studio-grid">
+              <div className="studio-copy">
+                <h2 id="personal-studio-title">An idea that<br /><em>became a studio.</em></h2>
+                <p>With Clever Fennec Studio, I&apos;m beginning to build something beyond my individual work. Something with its own identity, purpose and future.</p>
+                <p>A space to bring design, technology and thoughtful ideas together.</p>
+                <a className="studio-link" href="https://cleverfennec.com">Discover the studio <span aria-hidden="true">↗</span></a>
+              </div>
+              <figure className="studio-visual">
+                <div className="studio-brand-panel">
+                  <img src="/assets/brand/clever-fennec-wordmark.svg" alt="Clever Fennec" loading="lazy" decoding="async" />
+                  <span>Independent creative studio</span>
+                </div>
+                <figcaption><span>Fig. 02 — Clever Fennec Studio</span><span>A new chapter</span></figcaption>
+              </figure>
             </div>
           </div>
         </section>

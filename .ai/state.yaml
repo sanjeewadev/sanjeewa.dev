@@ -2,8 +2,8 @@ project: sanjeewa.dev
 branch: dev
 legacy_baseline: efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d
 phase: homepage
-completed_chat: 10
-next_chat: 11
-next_task: Clever Fennec story design
+completed_chat: 12
+next_chat: 13
+next_task: Beyond the Screen design
 design_approved: true
 launch_approved: false
