@@ -9,6 +9,7 @@ import "@/styles/templates.css";
 import "@/styles/home-journey.css";
 import "@/styles/prologue.css";
 import "@/styles/personal-intro.css";
+import "@/styles/personal-work.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -98,6 +99,36 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="work" className="personal-work" aria-labelledby="personal-work-title">
+          <div className="container personal-work-inner">
+            <p className="personal-work-kicker">03 / Selected work</p>
+            <div className="personal-work-heading">
+              <h2 id="personal-work-title">Things I&apos;ve<br /><em>brought to life.</em></h2>
+              <p>A selection of projects, each with its own story.</p>
+            </div>
+            <div className="personal-work-grid">
+              {[
+                { number: "01", name: "ElinaPix", category: "Photography", location: "French Riviera", image: "/assets/Project/elinapix-photography-portfolio-website.webp", href: "/elinapix-case-study" },
+                { number: "02", name: "DJ Christerna", category: "Music", location: "Dubai", image: "/assets/Project/dj-christerna-dj-booking-website.webp", href: "/dj-christerna-case-study" },
+              ].map((project) => (
+                <Link key={project.number} href={project.href} className="personal-project">
+                  <div className="personal-project-top">
+                    <div className="personal-project-image"><img src={project.image} alt="" loading="lazy" decoding="async" /></div>
+                    <span className="personal-project-index">Project / {project.number}</span>
+                  </div>
+                  <div className="personal-project-bottom">
+                    <div>
+                      <h3>{project.name}</h3>
+                      <p>{project.category} · {project.location}</p>
+                    </div>
+                    <span className="personal-project-arrow" aria-hidden="true">↗</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <div className="light-canvas">
           <section id="services" className="container section-expertise journey-section" aria-labelledby="services-title">
             <div className="journey-heading">
@@ -168,49 +199,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="work" className="container section-work">
-                      <div className="section-label-block">
-                          <p className="section-kicker text-dark-muted">03 // REAL CLIENT WORK</p>
-                          <h2 className="scroll-fade-up">Selected Client <span className="text-brand">Work</span></h2>
-                          <p className="section-intro text-dark-muted">Real projects for real clients. Explore the work and the business needs behind each website.</p>
-                      </div>
-      
-                      <div className="work-grid">
-                          
-                          <a href="/elinapix-case-study" className="work-card-case scroll-fade-up delay-0">
-                              <div className="work-visual">
-                                  <img src="/assets/Project/elinapix-photography-portfolio-website.webp" alt="Custom event photography website design for French Riviera photographer" loading="lazy" />
-                              </div>
-                              <div className="work-meta">
-                                  <h3>ElinaPix (French Riviera)</h3>
-                                  <p className="work-subtitle">A polished booking experience for a visual brand</p>
-                                  <p className="work-description">Her previous site did not reflect the quality of her photography or make booking feel easy. I rebuilt the experience around her work, faster performance, local visibility, and a clearer path from first impression to enquiry.</p>
-                                  <div className="tech-stack-row work-tags">
-                                      <span>Custom WordPress</span>
-                                      <span>Local SEO</span>
-                                      <span>Payment Gateway</span>
-                                  </div>
-                              </div>
-                          </a>
-      
-                          <a href="/dj-christerna-case-study" className="work-card-case scroll-fade-up delay-150">
-                              <div className="work-visual">
-                                  <img src="/assets/Project/dj-christerna-dj-booking-website.webp" alt="Custom DJ website design for Dubai event professional" loading="lazy" />
-                              </div>
-                              <div className="work-meta">
-                                  <h3>DJ Christerna (Dubai)</h3>
-                                  <p className="work-subtitle">A clearer, fully owned platform for direct enquiries</p>
-                                  <p className="work-description">Chris needed control of his own website and a more professional way for promoters to book him. I rebuilt the site on hosting he owns, clarified the enquiry journey, and strengthened local search visibility.</p>
-                                  <div className="tech-stack-row work-tags">
-                                      <span>Client Control</span>
-                                      <span>Custom WordPress</span>
-                                      <span>Dubai SEO</span>
-                                  </div>
-                              </div>
-                          </a>
-      
-                      </div>
-</section>
+          
                   
                   
                   <section className="container journey-section journey-management" aria-labelledby="home-management-title">

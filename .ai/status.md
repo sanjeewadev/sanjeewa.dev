@@ -8,4 +8,6 @@ Chats 5–6: Option A opening chapter approved and implemented. Typography-only 
 
 Chats 7–8: combined A/B introduction approved and implemented directly after the prologue. Existing real portrait, grayscale editorial treatment, personal copy, typographic signature and responsive layout. Existing About anchor retained; More about me uses native disclosure temporarily until dedicated About page exists. Existing education and location facts retained without inventing credentials. Legacy commercial sections remain unchanged. Runtime QA pending.
 
-Next: Chat 9 — selected work design. Main and deploy must remain unchanged.
+Chats 9–10: Option A project archive approved and implemented immediately after personal introduction. Two outlined editorial cards use existing ElinaPix and DJ Christerna assets and case-study routes; responsive grid, restrained hover and keyboard focus. Work anchor retained. All-work link deferred until dedicated Work page exists. Other legacy sections unchanged. Runtime QA pending.
+
+Next: Chat 11 — Clever Fennec story design. Main and deploy must remain unchanged.
