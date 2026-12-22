@@ -16,4 +16,6 @@ Chats 13–14: Beyond the Screen combined A/B direction implemented as a typogra
 
 Chats 15–16: Option A closing invitation implemented as final homepage section outside legacy light canvas, replacing old sales CTA. Editorial heading, personal copy, contact route link, responsive layout and reduced-motion support. Remaining legacy commercial sections retained pending homepage cleanup; contact page unchanged. Runtime QA pending.
 
-Next: Chat 17 — footer design. Main and deploy must remain unchanged.
+Chats 17–18: combined A/B compact editorial footer implemented globally. Italic signature, closing line, minimal navigation, existing LinkedIn/GitHub links retained, native return-to-beginning anchor and copyright/location. About and Work retain temporary homepage anchors. Removed commercial footer links, not underlying routes. Runtime QA pending.
+
+Next: Chat 19 — homepage polish, legacy homepage cleanup and technical QA. Main and deploy must remain unchanged.

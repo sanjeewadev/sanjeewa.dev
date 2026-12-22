@@ -1,35 +1,31 @@
-"use client";
-import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Footer() {
-  const [year, setYear] = useState(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
   return (
     <footer className="site-footer">
       <div className="container footer-container">
-        <div className="footer-main-grid">
-          <div className="footer-brand-column">
-            <a href="/" className="footer-logo" aria-label="Homepage">Sanjeewa<span className="text-brand">.dev</span></a>
-            <p className="footer-tagline text-light-muted">Professional website development, content management and ongoing care for businesses and creative professionals.</p>
+        <div className="footer-signature">
+          <div>
+            <Link href="/" className="footer-logo" aria-label="Sanjeewa — homepage">sanjeewa.</Link>
+            <p className="footer-tagline">A story still being written.</p>
           </div>
-          <nav className="footer-column" aria-label="Footer Navigation">
-            <h4 className="footer-heading">Navigation</h4><a href="/" className="footer-link">Home</a><a href="/#services" className="footer-link">Services</a><a href="/#work" className="footer-link">Work</a><a href="/industries" className="footer-link">Industries</a><a href="/website-management" className="footer-link">Website Management</a><a href="/#maintenance" className="footer-link">Website Maintenance</a><a href="/#packages" className="footer-link">Pricing</a><a href="/#about" className="footer-link">About</a>
+          <a href="#page-beginning" className="footer-return">Return to the beginning <span aria-hidden="true">↑</span></a>
+        </div>
+        <div className="footer-index">
+          <nav aria-label="Footer navigation">
+            <Link href="/">Home</Link>
+            <Link href="/#about">About</Link>
+            <Link href="/#work">Work</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
-          <nav className="footer-column" aria-label="Social Links">
-            <h4 className="footer-heading">Connect</h4><a href="/contact" className="footer-link">Contact Me</a><a href="https://linkedin.com/in/sanjeewadev" className="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sanjeewadev" className="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <nav aria-label="Social links">
+            <a href="https://linkedin.com/in/sanjeewadev">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sanjeewadev">GitHub <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
         <div className="footer-bottom">
-          <p className="copyright text-light-muted">&copy; {year} Sanjeewa Vipula Kumara. All rights reserved.</p>
-          <div className="footer-meta">
-            <span className="location-text">Based in Sri Lanka • Working Worldwide</span>
-            <button className="back-to-top-btn" aria-label="Back to top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
-            </button>
-          </div>
+          <p>&copy; {new Date().getFullYear()} Sanjeewa Vipula Kumara</p>
+          <p>Based in Sri Lanka</p>
         </div>
       </div>
     </footer>
