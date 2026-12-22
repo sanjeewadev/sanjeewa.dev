@@ -14,4 +14,6 @@ Chats 11–12: combined A/B studio story implemented after selected work. Founde
 
 Chats 13–14: Beyond the Screen combined A/B direction implemented as a typography-led reflection immediately after studio story. Genuine personal photos and factual interests await owner input; no stock imagery, invented experiences or empty gallery placeholders. Responsive gallery CSS prepared for future owner-approved photos. Legacy sections unchanged; runtime QA pending.
 
-Next: Chat 15 — closing contact design. Main and deploy must remain unchanged.
+Chats 15–16: Option A closing invitation implemented as final homepage section outside legacy light canvas, replacing old sales CTA. Editorial heading, personal copy, contact route link, responsive layout and reduced-motion support. Remaining legacy commercial sections retained pending homepage cleanup; contact page unchanged. Runtime QA pending.
+
+Next: Chat 17 — footer design. Main and deploy must remain unchanged.

@@ -12,6 +12,7 @@ import "@/styles/personal-intro.css";
 import "@/styles/personal-work.css";
 import "@/styles/personal-studio.css";
 import "@/styles/personal-beyond.css";
+import "@/styles/personal-invitation.css";
 
 export const metadata = {
   title: "Website Development & Ongoing Care | Sanjeewa.dev",
@@ -484,19 +485,22 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="container section-final-cta scroll-fade-up">
-                      <div className="final-cta-content">
-                          <h2 className="final-cta-title">Ready for a website that <span className="editorial-accent text-editorial-ink">works for your business?</span></h2>
-                          <p className="final-cta-text">Tell me what your business needs. Whether it is a new website, an existing site that needs care, or a design direction you have seen here, we can work out the right next step.</p>
-                          <div className="final-cta-actions">
-                              <a href="/contact" className="btn-brand">Discuss Your Website</a>
-                              <a href="/#maintenance" className="btn-text-link text-dark-main">View Maintenance Plans →</a>
-                          </div>
-                      </div>
-                  </section>
+          
       
               </div> 
       
+          <section id="invitation" className="personal-invitation" aria-labelledby="personal-invitation-title">
+          <div className="container invitation-inner">
+            <div className="invitation-content">
+              <p className="invitation-kicker">06 / An open invitation</p>
+              <h2 id="personal-invitation-title">Good things begin<br /><em>with a conversation.</em></h2>
+              <div className="invitation-note">
+                <p>An idea, a shared curiosity, or simply a hello. I&apos;m always open to a meaningful conversation.</p>
+                <Link href="/contact" className="invitation-link">Say hello <span aria-hidden="true">↗</span></Link>
+              </div>
+            </div>
+          </div>
+        </section>
           </main>
       <ScrollReveal />
     </>
