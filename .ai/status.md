@@ -66,6 +66,19 @@ Verification on the exact Chat 4 dev snapshot with Chat 5 changes:
 - Knowledge navigation from a legacy route and all six areas work with JavaScript disabled. 13 production HTTP smoke checks passed, including legacy pages, robots/sitemap and templates redirect.
 - No dependency changes; earlier security findings remain for Chat 8. Owner visual and final accessibility review remain pending. No launch authorized.
 
+## Chat 6 — Journey, studio and footer complete
+
+Completed the six-section personal homepage and shared footer. Journey presents ongoing independent software development, Higher Diploma in Software Engineering (November 2025, Cardiff Metropolitan University at ICBT Campus), AWS Cloud Quest: Cloud Practitioner (May 2026, 12 hours of training) and completed Salesforce Trailhead business analysis training. No invented work dates, employers, professional certifications or certificate images. The career and training statements come from the owner's CVs; the Salesforce completion date was not supplied.
+
+Added Journey.js, journey.js data and journey.css, a compact text-only Studio component with the existing cleverfennec.com link, and the real Journey navigation anchor. The footer now contains the CV's professional email, GitHub and LinkedIn links, location, copyright and a native back-to-top link. Footer id contact is available for planned legacy route migration. The homepage no longer contains the transitional Beyond/Invitation sections, a contact-form link, decorative chapter numbers or a large studio branding panel. Removed their three obsolete stylesheet files after confirming no remaining references. The old studio wordmark and other assets are still tracked for the Chat 7 dependency audit. Legacy routes, their contact forms/links, sitemap, dependencies and deployment configuration remain unchanged for planned migration.
+
+Verification on the exact Chat 5 dev snapshot with Chat 6 changes:
+- Chat 5 exact-commit Next.js CI subsequently passed.
+- Local lint, production build and all 16 regression checks passed (15 existing plus one journey check); pre-existing module-type warning remains.
+- Chromium checks at 320, 375, 768, 1024, 1440 and 1920px passed: all six homepage sections, four journey entries, four navigation anchors, direct email/profile/studio links, 44px nav/footer/studio targets, keyboard anchor and back-to-top activation, no page errors or horizontal overflow. Reviewed 375px and 1440px screenshots; refined small-screen footer and rechecked all widths.
+- Journey, studio and contact links work without JavaScript; verified navigation from the legacy contact page and 13 local production HTTP smoke checks. External website availability and email delivery were not tested.
+- No dependency changes or deployment. Earlier security findings remain for Chat 8. No résumé PDF or new credential evidence supplied; owner visual review and final end-to-end accessibility/launch checks remain pending.
+
 ## Next
 
-Chat 6 — Journey, studio and footer. Use verified education/training and independent project experience, minimal studio introduction and external link, direct email/profile links, and Journey navigation. Remove transitional Beyond and Invitation content and update homepage/footer contact links without retiring legacy routes until Chat 7.
+Chat 7 — Codebase cleanup and route migration. The new homepage and footer are complete for owner review; retire old commercial and case-study implementations only after checking all source, style, data, metadata, asset and URL dependencies. Map former paths to appropriate anchors, update internal consumers and sitemap together, retain useful tests and verified assets, and confirm redirects and 404 behavior. Preserve the dev-only workflow; no launch authorized.

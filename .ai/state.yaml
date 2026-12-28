@@ -3,10 +3,10 @@ branch: dev
 plan: one_page_portfolio_v1
 legacy_baseline: efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d
 redesign_baseline: ff9a9eac71f4881eff300b8e11fb805b598c9e08
-phase: journey_studio_footer
-completed_chat: 5
-next_chat: 6
-next_task: Journey, studio and footer
+phase: codebase_cleanup
+completed_chat: 6
+next_chat: 7
+next_task: Codebase cleanup and route migration
 content_scope_approved: true
 design_approved: false
 launch_approved: false

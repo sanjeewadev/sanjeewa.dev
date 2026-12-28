@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import { projects } from "../src/data/projects.js";
 import { capabilities } from "../src/data/capabilities.js";
+import { journey } from "../src/data/journey.js";
 import { industries, findIndustry, getIndustryTemplates } from "../src/data/industries.js";
 import { templates, findTemplate } from "../src/data/templates.js";
 import { websitePackages, pricingAnswer, findWebsitePackage } from "../src/data/websitePackages.js";
@@ -124,6 +125,19 @@ check("Knowledge covers all six agreed disciplines with concise descriptions", (
   for (const area of capabilities) {
     assert.ok(area.title && area.description.trim());
     assert.ok(area.description.length <= 350);
+  }
+});
+check("Journey distinguishes independent work, education and completed training", () => {
+  assert.deepEqual(ids(journey, "id"), [
+    "independent-development", "software-engineering-diploma",
+    "aws-cloud-quest", "salesforce-business-analysis",
+  ]);
+  assert.equal(journey[0].date, "Ongoing");
+  assert.equal(journey[1].dateTime, "2025-11");
+  assert.equal(journey[2].dateTime, "2026-05");
+  assert.equal(journey[3].date, "Completed");
+  for (const entry of journey) {
+    assert.ok(entry.title && entry.date && entry.description);
   }
 });
 console.log(`${passed} site regression checks passed.`);
