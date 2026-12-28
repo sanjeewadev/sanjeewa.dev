@@ -3,14 +3,14 @@
   "short_name": "Sanjeewa.dev",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FCFBF8",
-  "theme_color": "#2855D9",
+  "background_color": "#F8F7F2",
+  "theme_color": "#F8F7F2",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

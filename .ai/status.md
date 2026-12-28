@@ -1,29 +1,100 @@
-# Current status — 2026-12-22
+# Current status — 2026-12-28
 
-Chats 1–3: foundation, editorial visual identity and combined A/B navigation design approved. Chat 4: implemented paper/ink/olive tokens, IBM Plex Mono, editorial wordmark, numbered navigation, responsive inline mobile index, focus and Escape behavior. Header is non-sticky. About and Work temporarily link to existing homepage sections until standalone pages are built. Legacy commercial content and CSS tokens retained; legacy hero top spacing may need adjustment during page redesign.
+## One-page redesign: Chat 1 complete
 
-Owner explicitly requested clearing generated AGENTS.md and waiving installed-doc prerequisite; Next.js may regenerate it. No dependency or deployment changes. CI configured; runtime, responsive and accessibility verification pending.
+Approved nine-chat plan replaces the prior 19-chat homepage/multi-page plan. Scope: single-page personal portfolio, broad software/technical knowledge, authentic work, education and studio link. No sales pages/contact form in final site.
 
-Chats 5–6: Option A opening chapter approved and implemented. Typography-only prologue replaces commercial hero; responsive twelve-column composition, paper background, scroll link to existing About section. Existing hero image asset retained; legacy sections, SEO and CSS retained pending later migration. No advanced animations. Runtime verification pending.
+Audited the complete tracked file inventory and text source on the dev baseline `ff9a9eac71f4881eff300b8e11fb805b598c9e08`. Main baseline: `efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d`.
 
-Chats 7–8: combined A/B introduction approved and implemented directly after the prologue. Existing real portrait, grayscale editorial treatment, personal copy, typographic signature and responsive layout. Existing About anchor retained; More about me uses native disclosure temporarily until dedicated About page exists. Existing education and location facts retained without inventing credentials. Legacy commercial sections remain unchanged. Runtime QA pending.
+- Existing exact-commit GitHub Actions run 94 passed dependency install, lint and production build: https://github.com/sanjeewadev/sanjeewa.dev/actions/runs/51097285129
+- Existing `scripts/check-site.mjs`: all 11 checks passed on a local snapshot of the baseline data/script. Node emitted a module-type warning; no test failed.
+- Fresh `npm audit --package-lock-only --json` on the exact baseline lockfile confirmed 8 vulnerable package entries (7 moderate, 1 critical), all in the development/linting dependency chain. Fixes are reported available; remediation and re-audit remain a launch blocker. No dependency changes made.
+- Runtime, responsive, keyboard and accessibility verification remains pending. No fresh local production build claimed; exact baseline CI is the build evidence.
+- Audit inventory and cleanup strategy: .ai/repository-audit.md.
+- Website source, assets, dependencies, CI and deployment configuration unchanged in Chat 1.
 
-Chats 9–10: Option A project archive approved and implemented immediately after personal introduction. Two outlined editorial cards use existing ElinaPix and DJ Christerna assets and case-study routes; responsive grid, restrained hover and keyboard focus. Work anchor retained. All-work link deferred until dedicated Work page exists. Other legacy sections unchanged. Runtime QA pending.
+## Previous work retained
 
-Chats 11–12: combined A/B studio story implemented after selected work. Founder narrative, warm paper composition, original wordmark copied from Clever Fennec dev public/brand/clever-fennec-wordmark.svg, external studio link and responsive layout. No changes to studio repository. Legacy sections unchanged; runtime QA pending.
+The existing editorial homepage, header/footer, portrait, project images, case studies and studio assets remain intact. The earlier status and design history remain available in Git at the baseline commit. The former standalone-page plan is no longer active.
 
-Chats 13–14: Beyond the Screen combined A/B direction implemented as a typography-led reflection immediately after studio story. Genuine personal photos and factual interests await owner input; no stock imagery, invented experiences or empty gallery placeholders. Responsive gallery CSS prepared for future owner-approved photos. Legacy sections unchanged; runtime QA pending.
+## Chat 2 — global design system and foundation complete
 
-Chats 15–16: Option A closing invitation implemented as final homepage section outside legacy light canvas, replacing old sales CTA. Editorial heading, personal copy, contact route link, responsive layout and reduced-motion support. Remaining legacy commercial sections retained pending homepage cleanup; contact page unchanged. Runtime QA pending.
+Reviewed all five provided editorial references and implemented the warm neutral palette, Inter personal typography, responsive container and section spacing, shared typography tokens, simplified non-sticky header and matching personal section styles. Replaced numbered duplicate desktop/mobile links and client-side menu state with one native wrapping navigation. About and Work are real anchors; Knowledge/Journey wait for content. Added skip link and focusable content target across routes. Kept legacy routes, content, assets, dependencies, CI, deployment config and legacy font support intact. Final hero, projects, knowledge and footer content are intentionally deferred to their own chats.
 
-Chats 17–18: combined A/B compact editorial footer implemented globally. Italic signature, closing line, minimal navigation, existing LinkedIn/GitHub links retained, native return-to-beginning anchor and copyright/location. About and Work retain temporary homepage anchors. Removed commercial footer links, not underlying routes. Runtime QA pending.
+Verification on the exact Chat 1 dev snapshot with Chat 2 changes:
+- Local npm ci, lint, production build and all 11 existing regression checks passed; pre-existing module-type warning remains.
+- Built HTML audit passed for shared semantic main/skip target and homepage anchor destinations. Text, muted and accent colors on paper meet 4.5:1 contrast (15.07, 5.64, 5.91 respectively).
+- Production server HTTP smoke checks passed for homepage, 7 legacy content routes, robots/sitemap and /templates redirect.
+- Browser layout/keyboard interaction at real desktop/mobile widths could not be verified: local Chromium executable is missing. Source supports wrapping, focus and reduced motion; visual review and actual interactive checks remain pending.
+- Dependency audit from Chat 1 still requires remediation; no package changes. No launch authorized.
 
-Chat 19: removed remaining legacy commercial homepage markup and unused imports; six personal chapters remain in order. Homepage metadata and Person schema updated; obsolete service/FAQ schema removed. Known links from legacy industry and management pages to removed pricing/maintenance anchors now point to relevant existing contact inquiries. Legacy routes, data, CSS and assets preserved for migration. Source review completed; CI and browser QA remain pending. Homepage ready for owner visual review, not launch.
+## Chat 3 — Hero and About Me complete
 
-Next: owner visual review, then About, Work and Contact pages, legacy URL migration and launch QA. Main and deploy must remain unchanged.
+Replaced the numbered prologue and previous introduction with two small server components, Hero and About, and their scoped styles. The hero uses the unchanged original 2268 × 3024 portrait in natural color, full name, Software Developer · Sri Lanka, a short statement, and native links to Work, GitHub and LinkedIn. The About section uses facts from the owner's CVs: Higher Diploma in Software Engineering (2025, ICBT Campus / Cardiff Metropolitan University), independent client and retail software work, practical development/delivery/support. No invented company employment or achievements. Existing approved professional profile URLs reused; no PDF résumé tracked, so no résumé link. Updated homepage title/description and Person job title for consistency. Final SEO deferred to Chat 8.
 
-QA follow-up: CI run 90 passed lint and compilation but failed static prerender due to Footer new Date() with Cache Components. Replaced runtime year with fixed 2026 copyright; new CI required. npm ci also reported 8 vulnerabilities (7 moderate, 1 critical); dependency audit/remediation remains a launch blocker, no unapproved upgrades.
+Removed the two replaced, unreferenced prologue/introduction style files. Other page sections, assets, legacy routes, dependencies and deployment config remain unchanged.
 
-Owner visual refinement: replaced decorative homepage heading typography with Inter medium, reduced responsive heading sizes, removed heading italics while retaining olive accents, serif signature and wordmark. No layout/content changes. CI and visual review pending.
+Verification on Chat 2 dev snapshot with Chat 3 changes:
+- Local lint, production build and all 11 existing regression checks passed; existing module-type warning remains.
+- Temporary external-to-repo headless Chromium runtime enabled actual browser tests: 320, 375, 768, 1024, 1440 and 1920px widths showed no horizontal overflow. Portrait rendered, headings/links visible, 44px hero link targets, reduced motion, keyboard skip and in-page navigation passed; no page errors.
+- Reviewed Hero and About screenshots at 375px and 1440px. About and navigation also work without JavaScript. Production smoke checks for legacy pages, sitemap/robots and templates redirect passed.
+- No dependency changes, security findings from Chat 1 still open. Owner visual review and final end-to-end accessibility/launch checks remain pending.
 
-Visual refinement: removed remaining serif typography from shared navigation/footer and personal homepage signatures; Inter medium, upright, with smaller signature sizing. Legacy pages retain their own typography. Prior footer-fix CI run 92 passed; new changes require CI and visual review.
+## Chat 4 — Selected Work complete
+
+Replaced the old two-card work section with a responsive project list on the homepage and native inline expandable details. Added five factual projects: J.GLOW Makeup, SmartONE, ElinaPix, DJ Christerna and FixMate. Each distinguishes client, independent or academic work and describes actual contributions. The existing ElinaPix and DJ Christerna previews, screenshots and published client quotes are reused; the other three projects are text-only until the owner supplies approved public screenshots. No private checkout/admin images, artificial metrics, invented screenshots or fabricated employment. Links to the three existing client websites are included; live external site availability has not been tested in this phase.
+
+Project data lives in src/data/projects.js; Projects.js renders the full section with scoped projects.css. Removed the replaced personal-work.css after checking references. No new assets, dependencies or client-side interaction scripts. Legacy case-study routes and other content remain until Chat 7.
+
+Verification on the exact Chat 3 dev snapshot with Chat 4 changes:
+- Local lint, production build and 14 regression checks passed (11 existing and 3 new project checks); existing module-type warning remains.
+- Chromium tests at 320, 375, 768, 1024, 1440 and 1920px passed for rendering, image dimensions and loading, collapsed/expanded layout without horizontal overflow, 44px summary targets and keyboard Enter/Space toggling. No page errors.
+- Reviewed collapsed and expanded screenshots at 375 and 1440px. Native details and the project website link also work with JavaScript disabled.
+- 11 production smoke checks passed, including legacy routes, sitemap/robots and templates redirect.
+- Dependency findings remain open for Chat 8 and owner visual review remains pending. No launch authorized.
+
+## Chat 5 — Knowledge and capabilities complete
+
+Added the Knowledge section after Selected Work, with six concise disciplines: software and web development, databases and business systems, cloud and infrastructure, software delivery and testing, business and project analysis, and IT and technical support. Content is grounded in the owner's CVs and client/independent work. Practical experience is separated from familiarity with MongoDB and Supabase, foundational Linux/AWS knowledge, basic CI/CD and studied project/business analysis concepts. No invented certifications, employment, skill ratings or new screenshots.
+
+The section uses capabilities.js, a simple server-rendered Knowledge component, and scoped knowledge.css. Two-column editorial layout on wider screens, one column at 800px and below. No new client scripts, assets or dependencies. Added the real Knowledge anchor to the existing shared navigation; Journey is deferred to Chat 6. Other content and legacy routes remain unchanged.
+
+Verification on the exact Chat 4 dev snapshot with Chat 5 changes:
+- Chat 4 exact-commit Next.js CI subsequently passed.
+- Local lint, production build and all 15 regression checks passed (14 existing and one new disciplines check); pre-existing module-type warning remains.
+- Chromium checks at 320, 375, 768, 1024, 1440 and 1920px passed: all six disciplines, heading hierarchy, two-column/stacked layout, responsive navigation, keyboard activation of Knowledge, 44px navigation target and no horizontal overflow or page errors. Reviewed 375px and 1440px screenshots.
+- Knowledge navigation from a legacy route and all six areas work with JavaScript disabled. 13 production HTTP smoke checks passed, including legacy pages, robots/sitemap and templates redirect.
+- No dependency changes; earlier security findings remain for Chat 8. Owner visual and final accessibility review remain pending. No launch authorized.
+
+## Chat 6 — Journey, studio and footer complete
+
+Completed the six-section personal homepage and shared footer. Journey presents ongoing independent software development, Higher Diploma in Software Engineering (November 2025, Cardiff Metropolitan University at ICBT Campus), AWS Cloud Quest: Cloud Practitioner (May 2026, 12 hours of training) and completed Salesforce Trailhead business analysis training. No invented work dates, employers, professional certifications or certificate images. The career and training statements come from the owner's CVs; the Salesforce completion date was not supplied.
+
+Added Journey.js, journey.js data and journey.css, a compact text-only Studio component with the existing cleverfennec.com link, and the real Journey navigation anchor. The footer now contains the CV's professional email, GitHub and LinkedIn links, location, copyright and a native back-to-top link. Footer id contact is available for planned legacy route migration. The homepage no longer contains the transitional Beyond/Invitation sections, a contact-form link, decorative chapter numbers or a large studio branding panel. Removed their three obsolete stylesheet files after confirming no remaining references. The old studio wordmark and other assets are still tracked for the Chat 7 dependency audit. Legacy routes, their contact forms/links, sitemap, dependencies and deployment configuration remain unchanged for planned migration.
+
+Verification on the exact Chat 5 dev snapshot with Chat 6 changes:
+- Chat 5 exact-commit Next.js CI subsequently passed.
+- Local lint, production build and all 16 regression checks passed (15 existing plus one journey check); pre-existing module-type warning remains.
+- Chromium checks at 320, 375, 768, 1024, 1440 and 1920px passed: all six homepage sections, four journey entries, four navigation anchors, direct email/profile/studio links, 44px nav/footer/studio targets, keyboard anchor and back-to-top activation, no page errors or horizontal overflow. Reviewed 375px and 1440px screenshots; refined small-screen footer and rechecked all widths.
+- Journey, studio and contact links work without JavaScript; verified navigation from the legacy contact page and 13 local production HTTP smoke checks. External website availability and email delivery were not tested.
+- No dependency changes or deployment. Earlier security findings remain for Chat 8. No résumé PDF or new credential evidence supplied; owner visual review and final end-to-end accessibility/launch checks remain pending.
+
+## Chat 7 — Codebase cleanup and route migration complete
+
+Audited all 101 tracked files on the exact Chat 6 dev snapshot. Removed 48 obsolete files: 8 old route implementations, 8 legacy components, 5 commercial data modules, 10 unused style files and 17 unreferenced/empty public files. Kept every asset referenced by the portfolio (seven original WebP images, favicon and manifest), including the existing portrait, covers and inline screenshots. Original removed files remain in Git history. The old commercial contact form, template/industry pages, sales/CMS pages and standalone case studies are no longer content pages.
+
+Added ten explicit permanent 308 redirects in next.config.mjs: contact to #contact; industries and its three known slugs, templates and website-management to #studio; coming-soon to /; each old case study to its exact project anchor. Unrecognized paths (including unknown industry slugs) still return 404. Old query values remain on the same local origin but are not consumed by the homepage. Sitemap now contains only the homepage; no references to the empty old social image remain. Replaced animated commercial 404 with a simple native-link 404 matching the editorial design, removed obsolete global CSS tokens/utilities/reveal scripts, removed Manrope and Instrument Serif font requests, and aligned manifest colors with the portfolio. Kept the existing favicon, stack and dependency lockfile.
+
+The retained five portfolio content checks remain; replaced eleven obsolete commercial checks with asset inventory and redirect configuration checks, and added a production route test script that starts and stops its own local Next server. Added npm test and npm run test:routes and wired both into CI, with README instructions updated. Update the asset inventory check when adding a legitimate new public asset (e.g. the social image in Chat 8). No new dependency.
+
+Result: 101 → 54 tracked files (48 removed, one test script added); 58 → 27 source files; public files 26 → 9; public-file payload 2,145,198 → 966,248 bytes (~55% smaller). The homepage, shared components, project text and approved project/portrait imagery remain intact.
+
+Verification on the exact Chat 6 dev snapshot with Chat 7 changes:
+- Chat 6 exact-commit CI passed.
+- Local lint, 7 site regression checks, production build, and all built-server route checks passed. The build exposes only /, /_not-found, /robots.txt and /sitemap.xml as app routes. Ten redirects, local query retention, sitemap/robots, favicon/manifest/project asset responses and unknown-page 404s passed. Existing Node module-type warning remains.
+- Actual Chromium validation at 320, 375, 768, 1024, 1440, 1920px passed: six sections, four navigation anchors, skip link, five native details and image dimensions/loading, no page errors or overflow, 404 return link. Browser redirects to both exact project anchors, studio and contact (including old query and fragment) passed; redirects, expansion and 404 work without JavaScript. Reviewed hero/404 screenshots at 375 and 1440px.
+- No live external destination, email delivery or final SEO/performance audit performed in this phase. Pre-existing dependency findings and final social image remain for Chat 8. Owner visual/release approval remains pending. No production deployment authorized.
+
+## Next
+
+Chat 8 — SEO, performance, accessibility and security. Finalize the canonical metadata, Person schema, approved social image, font/image performance, accessibility and dependency audit; obtain approval for any dependency remediation that requires it. Retest redirects and asset inventory when changing metadata/assets.

@@ -1,0 +1,31 @@
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 7vw, 96px);
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--paper-divider);
+  align-items: start;
+}
+
+.about-layout h2 {
+  font-size: var(--heading-size);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.about-copy {
+  max-width: 65ch;
+  color: var(--editorial-muted);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: var(--body-line-height);
+}
+
+.about-copy p + p { margin-top: var(--space-4); }
+
+@media (max-width: 800px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

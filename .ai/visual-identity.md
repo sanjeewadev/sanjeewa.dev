@@ -1,7 +1,21 @@
-# Approved editorial identity
+# Visual identity — one-page portfolio foundation (Chat 2)
 
-Paper #F5F3ED, ink #22231F, olive #53634B, divider #DDDAD1, stone #E9E5DC, ivory #FBFAF7, bronze #A08B6C. Graphite proposed #77786F; use darker #686960 for small readable navigation details. Instrument Serif editorial headlines, Manrope body/navigation, IBM Plex Mono details. Body 15–17px, navigation 13–14px, chapter labels 10–12px; responsive heading scale to be established in hero implementation. Asymmetric twelve-column editorial layouts, generous whitespace, authentic photography, no unnecessary effects. Navigation combines A/B: italic wordmark, numbered Home/About/Work/Contact, olive underline, non-sticky, mobile Index disclosure. No final hero copy approved yet.
+The five owner-provided references were reviewed. Use their calm off-white canvas, black/charcoal sans-serif type, subtle borders, clear reading hierarchy and asymmetric whitespace as inspiration, not a reproduction. No decorative numbering or sales/booking UI in the final portfolio.
 
-Owner visual review: approved Inter medium (500) for personal homepage headings and project titles, roughly 25–30% smaller, upright olive accents. Instrument Serif retained for wordmark and personal signature/reflection note; Manrope body and mono labels unchanged. Legacy page typography unchanged pending redesign.
+## Implemented tokens
 
-Owner approved removing remaining serif styling from personal design: Inter medium for navigation wordmark, mobile index, footer wordmark, introduction signature and reflection note. Legacy page serif styles retained until their redesign.
+| Role | Value |
+| --- | --- |
+| Paper | #F8F7F2 |
+| Ink | #20211F |
+| Muted text | #62635F |
+| Accent/focus | #3D6856 |
+| Divider | #D8D7D1 |
+| Soft surface | #EDEBE5 |
+| Light surface | #FFFFFF |
+
+Inter (400/500/600) is the primary personal typography; local system sans-serif fallback. Body 16px / 1.65, display 36–68px, headings 30–52px, small text 13px. Personal container maximum 1360px including responsive 20–72px gutters, section spacing 48–100px, spacing increments 8/12/16/24/32/48px. Use content-led grids and real images; no decorative badges, gradients, stock portraits, overloaded icons or tiny muted copy. Avoid additional font families on the personal design.
+
+Header uses a plain sanjeewa.dev wordmark and native anchor navigation that wraps on narrow screens rather than requiring a mobile JavaScript menu. Show only existing anchors (About, Work now; Knowledge and Journey when implemented). The shared skip link targets a focusable content wrapper, links have visible focus treatment, and motion respects the reduced-motion preference.
+
+Legacy commercial pages retain Manrope and Instrument Serif and their compatibility tokens until Chat 7. IBM Plex Mono is no longer requested. Existing homepage copy, footer content and project links are transitional and will be replaced in their designated chats. The new visual direction is implemented for owner review; final visual approval is pending.

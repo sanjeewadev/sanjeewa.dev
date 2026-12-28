@@ -5,13 +5,10 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   {
     rules: {
-      // Intentional during the visual-parity migration: preserve the existing
-      // semantic anchors, image markup, and client-facing copy exactly.
+      // Native links, original images and the shared font keep the portfolio simple.
       "@next/next/no-html-link-for-pages": "off",
       "@next/next/no-img-element": "off",
       "@next/next/no-page-custom-font": "off",
-      "react/no-unescaped-entities": "off",
-      "react-hooks/set-state-in-effect": "off",
     },
   },
   globalIgnores([
