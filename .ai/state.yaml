@@ -3,10 +3,10 @@ branch: dev
 plan: one_page_portfolio_v1
 legacy_baseline: efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d
 redesign_baseline: ff9a9eac71f4881eff300b8e11fb805b598c9e08
-phase: foundation
-completed_chat: 1
-next_chat: 2
-next_task: Global design system and foundation
+phase: hero_about
+completed_chat: 2
+next_chat: 3
+next_task: Hero and About Me
 content_scope_approved: true
 design_approved: false
 launch_approved: false

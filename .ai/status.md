@@ -17,6 +17,17 @@ Audited the complete tracked file inventory and text source on the dev baseline 
 
 The existing editorial homepage, header/footer, portrait, project images, case studies and studio assets remain intact. The earlier status and design history remain available in Git at the baseline commit. The former standalone-page plan is no longer active.
 
+## Chat 2 — global design system and foundation complete
+
+Reviewed all five provided editorial references and implemented the warm neutral palette, Inter personal typography, responsive container and section spacing, shared typography tokens, simplified non-sticky header and matching personal section styles. Replaced numbered duplicate desktop/mobile links and client-side menu state with one native wrapping navigation. About and Work are real anchors; Knowledge/Journey wait for content. Added skip link and focusable content target across routes. Kept legacy routes, content, assets, dependencies, CI, deployment config and legacy font support intact. Final hero, projects, knowledge and footer content are intentionally deferred to their own chats.
+
+Verification on the exact Chat 1 dev snapshot with Chat 2 changes:
+- Local npm ci, lint, production build and all 11 existing regression checks passed; pre-existing module-type warning remains.
+- Built HTML audit passed for shared semantic main/skip target and homepage anchor destinations. Text, muted and accent colors on paper meet 4.5:1 contrast (15.07, 5.64, 5.91 respectively).
+- Production server HTTP smoke checks passed for homepage, 7 legacy content routes, robots/sitemap and /templates redirect.
+- Browser layout/keyboard interaction at real desktop/mobile widths could not be verified: local Chromium executable is missing. Source supports wrapping, focus and reduced motion; visual review and actual interactive checks remain pending.
+- Dependency audit from Chat 1 still requires remediation; no package changes. No launch authorized.
+
 ## Next
 
-Chat 2 — Global design system and foundation. Review owner references and confirm typography/palette/spacing; simplify shared layout/navigation while retaining legacy routes until migration. No launch authorized.
+Chat 3 — Hero and About Me. Review the foundation visually with owner when possible, then use the genuine portrait, full name, professional identity and concise factual background. Résumé link only if supplied. No merge or deploy.

@@ -24,7 +24,7 @@
 .site-footer .footer-bottom {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px;
   border-top: 1px solid var(--paper-divider); padding-top: 20px;
-  color: var(--editorial-muted); font: 400 11px/1.6 var(--font-mono);
+  color: var(--editorial-muted); font: 400 11px/1.6 var(--font-personal-heading);
 }
 .site-footer a:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
 @media (max-width: 700px) {
