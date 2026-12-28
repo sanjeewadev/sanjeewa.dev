@@ -1,13 +1,15 @@
 import Link from "next/link";
-import "@/styles/prologue.css";
-import "@/styles/personal-intro.css";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import "@/styles/hero.css";
+import "@/styles/about.css";
 import "@/styles/personal-work.css";
 import "@/styles/personal-studio.css";
 import "@/styles/personal-beyond.css";
 import "@/styles/personal-invitation.css";
 
-const title = "Sanjeewa — An Unfinished Story";
-const description = "The personal website of Sanjeewa Vipula Kumara, an independent web developer in Sri Lanka. A collection of experiences, ideas and selected work.";
+const title = "Sanjeewa Vipula Kumara — Software Developer";
+const description = "Personal portfolio of Sanjeewa Vipula Kumara, a software developer based in Sri Lanka. Selected projects, technical knowledge and independent development experience.";
 
 export const metadata = {
   title,
@@ -22,9 +24,9 @@ const schemaData = {
   "@type": "Person",
   "@id": "https://sanjeewa.dev/#person",
   name: "Sanjeewa Vipula Kumara",
-  jobTitle: "Independent Web Developer",
+  jobTitle: "Software Developer",
   url: "https://sanjeewa.dev",
-  sameAs: ["https://linkedin.com/in/sanjeewadev", "https://github.com/sanjeewadev"],
+  sameAs: ["https://www.linkedin.com/in/sanjeewadev", "https://github.com/sanjeewadev"],
 };
 
 export default function Home() {
@@ -32,45 +34,8 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
       <main className="personal-home">
-        <section className="personal-prologue" aria-labelledby="home-title">
-          <div className="container prologue-inner">
-            <div className="prologue-content">
-              <p className="prologue-kicker">An unfinished story / 01</p>
-              <h1 id="home-title" className="prologue-title">
-                <span className="prologue-name">Sanjeewa.</span>
-                <span>Always curious.</span>
-                <em>Always becoming.</em>
-              </h1>
-              <p className="prologue-description">A personal collection of experiences, ideas and things I&apos;ve brought to life along the way.</p>
-            </div>
-            <div className="prologue-bottom">
-              <p>A story still being written.</p>
-              <a href="#about">Explore <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="personal-intro" aria-labelledby="personal-intro-title">
-          <div className="container intro-inner">
-            <p className="intro-kicker">02 / A little about me</p>
-            <div className="intro-grid">
-              <figure className="intro-portrait">
-                <img src="/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp" alt="Portrait of Sanjeewa Vipula Kumara" loading="lazy" decoding="async" />
-                <figcaption><span>Fig. 01 — Sanjeewa</span><span>Sri Lanka</span></figcaption>
-              </figure>
-              <div className="intro-copy">
-                <h2 id="personal-intro-title">More than<br /><em>what I do.</em></h2>
-                <p>I&apos;m Sanjeewa, an independent web developer based in Sri Lanka, with a curiosity for design, technology and the process of creating something meaningful.</p>
-                <p>This is a little space for my journey, beyond the work itself.</p>
-                <p className="intro-signature">Sanjeewa.</p>
-                <details className="intro-more">
-                  <summary>More about me <span aria-hidden="true">+</span></summary>
-                  <p>My technical foundation includes Software Engineering studies at Cardiff Metropolitan University. I work remotely with clients worldwide, bringing ideas to life through design and development.</p>
-                </details>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero />
+        <About />
 
         <section id="work" className="personal-work" aria-labelledby="personal-work-title">
           <div className="container personal-work-inner">

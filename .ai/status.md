@@ -28,6 +28,18 @@ Verification on the exact Chat 1 dev snapshot with Chat 2 changes:
 - Browser layout/keyboard interaction at real desktop/mobile widths could not be verified: local Chromium executable is missing. Source supports wrapping, focus and reduced motion; visual review and actual interactive checks remain pending.
 - Dependency audit from Chat 1 still requires remediation; no package changes. No launch authorized.
 
+## Chat 3 — Hero and About Me complete
+
+Replaced the numbered prologue and previous introduction with two small server components, Hero and About, and their scoped styles. The hero uses the unchanged original 2268 × 3024 portrait in natural color, full name, Software Developer · Sri Lanka, a short statement, and native links to Work, GitHub and LinkedIn. The About section uses facts from the owner's CVs: Higher Diploma in Software Engineering (2025, ICBT Campus / Cardiff Metropolitan University), independent client and retail software work, practical development/delivery/support. No invented company employment or achievements. Existing approved professional profile URLs reused; no PDF résumé tracked, so no résumé link. Updated homepage title/description and Person job title for consistency. Final SEO deferred to Chat 8.
+
+Removed the two replaced, unreferenced prologue/introduction style files. Other page sections, assets, legacy routes, dependencies and deployment config remain unchanged.
+
+Verification on Chat 2 dev snapshot with Chat 3 changes:
+- Local lint, production build and all 11 existing regression checks passed; existing module-type warning remains.
+- Temporary external-to-repo headless Chromium runtime enabled actual browser tests: 320, 375, 768, 1024, 1440 and 1920px widths showed no horizontal overflow. Portrait rendered, headings/links visible, 44px hero link targets, reduced motion, keyboard skip and in-page navigation passed; no page errors.
+- Reviewed Hero and About screenshots at 375px and 1440px. About and navigation also work without JavaScript. Production smoke checks for legacy pages, sitemap/robots and templates redirect passed.
+- No dependency changes, security findings from Chat 1 still open. Owner visual review and final end-to-end accessibility/launch checks remain pending.
+
 ## Next
 
-Chat 3 — Hero and About Me. Review the foundation visually with owner when possible, then use the genuine portrait, full name, professional identity and concise factual background. Résumé link only if supplied. No merge or deploy.
+Chat 4 — Selected Work and project showcases. Preserve true ElinaPix and DJ Christerna content, add factual J.GLOW Makeup and SmartONE entries (plus FixMate if suitable), use approved genuine project screenshots where present and inline expandable details. Never fabricate project images or achievements. No launch authorized.
