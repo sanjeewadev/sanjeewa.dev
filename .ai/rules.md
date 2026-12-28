@@ -1,11 +1,12 @@
 # Working rules
 
-- Work only on dev; never modify main or deploy, publish releases or merge without explicit owner approval.
-- Use small scoped chats; review and approve design before implementation. Owner requests Instant model.
-- Owner explicitly waived the generated AGENTS.md documentation prerequisite on 2026-12-22. Read version-specific documentation when available; keep changes scoped and verify builds. Next.js may regenerate AGENTS.md.
-- Read .ai/project.md, .ai/status.md and .ai/roadmap.md at the start of each task; update status after substantive changes.
-- Preserve unrelated functionality and existing assets. No invented biography, credentials, clients or results.
-- Do not copy the reference site's design literally. Use its editorial restraint as inspiration.
-- Run lint, production build and relevant responsive/accessibility checks for implementation; report unavailable checks honestly.
-- No new dependencies or deployment changes without a justified, approved need.
-- Plan redirects, sitemap, metadata, structured data and retired commercial URLs before launch.
+- Work directly on dev only; never change main, merge, publish a release or deploy without explicit owner approval. Never force-push or overwrite concurrent changes.
+- Owner selected GPT-6.2 Sol Medium for the nine-chat portfolio redesign. The prior Instant preference and 19-chat split are superseded.
+- At the start of each task, read .ai/project.md, .ai/roadmap.md, .ai/rules.md, .ai/status.md, .ai/state.yaml and relevant design/audit notes. Keep the plan and status/state synchronized after each phase.
+- Keep changes scoped. Confirm visual direction using the owner's references before implementation; do not clone reference sites. Prefer a simple, native, accessible solution. Avoid unnecessary abstractions, unused imports, duplicate CSS, decorative copy and extra dependencies.
+- Keep existing Next.js App Router, JavaScript and CSS. The owner previously waived the generated AGENTS.md documentation prerequisite; leave that file alone unless requested. Read version-specific documentation when available.
+- Use factual copy and real assets. No invented employers, clients, credentials, testimonials, outcomes or experiences. Distinguish practical experience from familiarity. Redact secrets and sensitive client data; confirm permission for non-public client materials.
+- Preserve useful and unrelated functionality until planned migration. At cleanup, check direct/dynamic references, metadata, manifests, CSS, tests, route consumers and URLs before deleting; migrate required links and redirects together. Never remove source or assets from another repository.
+- Run lint, production build and relevant regression, responsive and accessibility checks. Check exact-commit CI and report unrun or failing checks honestly. Do not treat successful CI as proof of runtime/browser correctness.
+- No stack, dependency, hosting or deployment changes without a justified and approved need. Unresolved security issues, broken links or missing critical checks block launch.
+- Use descriptive commits and maintain human-readable code and documentation; avoid generated clutter. Verify remote dev head and unchanged main after writes.
