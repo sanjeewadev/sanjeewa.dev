@@ -1,6 +1,6 @@
 # sanjeewa.dev
 
-Personal portfolio of Sanjeewa Vipula Kumara. The dev branch is being redesigned as a single-page portfolio, separate from Clever Fennec Studio.
+Personal portfolio of Sanjeewa Vipula Kumara. A single-page portfolio, separate from Clever Fennec Studio.
 
 ## Stack
 
@@ -19,11 +19,14 @@ Open http://localhost:3000.
 
 ```bash
 npm run lint
+npm test
 npm run build
-node scripts/check-site.mjs
+npm run test:routes
 ```
 
-The existing regression script covers legacy commercial data until the migration in Chat 7.
+The checks cover portfolio content, retained assets, legacy redirects, the sitemap and 404 responses. The route check starts and stops a local production server after the build.
+
+The only content page is `/`. Former commercial and case-study URLs redirect to relevant sections; unknown URLs return 404.
 
 ## Development workflow
 

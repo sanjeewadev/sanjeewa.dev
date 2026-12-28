@@ -79,6 +79,22 @@ Verification on the exact Chat 5 dev snapshot with Chat 6 changes:
 - Journey, studio and contact links work without JavaScript; verified navigation from the legacy contact page and 13 local production HTTP smoke checks. External website availability and email delivery were not tested.
 - No dependency changes or deployment. Earlier security findings remain for Chat 8. No résumé PDF or new credential evidence supplied; owner visual review and final end-to-end accessibility/launch checks remain pending.
 
+## Chat 7 — Codebase cleanup and route migration complete
+
+Audited all 101 tracked files on the exact Chat 6 dev snapshot. Removed 48 obsolete files: 8 old route implementations, 8 legacy components, 5 commercial data modules, 10 unused style files and 17 unreferenced/empty public files. Kept every asset referenced by the portfolio (seven original WebP images, favicon and manifest), including the existing portrait, covers and inline screenshots. Original removed files remain in Git history. The old commercial contact form, template/industry pages, sales/CMS pages and standalone case studies are no longer content pages.
+
+Added ten explicit permanent 308 redirects in next.config.mjs: contact to #contact; industries and its three known slugs, templates and website-management to #studio; coming-soon to /; each old case study to its exact project anchor. Unrecognized paths (including unknown industry slugs) still return 404. Old query values remain on the same local origin but are not consumed by the homepage. Sitemap now contains only the homepage; no references to the empty old social image remain. Replaced animated commercial 404 with a simple native-link 404 matching the editorial design, removed obsolete global CSS tokens/utilities/reveal scripts, removed Manrope and Instrument Serif font requests, and aligned manifest colors with the portfolio. Kept the existing favicon, stack and dependency lockfile.
+
+The retained five portfolio content checks remain; replaced eleven obsolete commercial checks with asset inventory and redirect configuration checks, and added a production route test script that starts and stops its own local Next server. Added npm test and npm run test:routes and wired both into CI, with README instructions updated. Update the asset inventory check when adding a legitimate new public asset (e.g. the social image in Chat 8). No new dependency.
+
+Result: 101 → 54 tracked files (48 removed, one test script added); 58 → 27 source files; public files 26 → 9; public-file payload 2,145,198 → 966,248 bytes (~55% smaller). The homepage, shared components, project text and approved project/portrait imagery remain intact.
+
+Verification on the exact Chat 6 dev snapshot with Chat 7 changes:
+- Chat 6 exact-commit CI passed.
+- Local lint, 7 site regression checks, production build, and all built-server route checks passed. The build exposes only /, /_not-found, /robots.txt and /sitemap.xml as app routes. Ten redirects, local query retention, sitemap/robots, favicon/manifest/project asset responses and unknown-page 404s passed. Existing Node module-type warning remains.
+- Actual Chromium validation at 320, 375, 768, 1024, 1440, 1920px passed: six sections, four navigation anchors, skip link, five native details and image dimensions/loading, no page errors or overflow, 404 return link. Browser redirects to both exact project anchors, studio and contact (including old query and fragment) passed; redirects, expansion and 404 work without JavaScript. Reviewed hero/404 screenshots at 375 and 1440px.
+- No live external destination, email delivery or final SEO/performance audit performed in this phase. Pre-existing dependency findings and final social image remain for Chat 8. Owner visual/release approval remains pending. No production deployment authorized.
+
 ## Next
 
-Chat 7 — Codebase cleanup and route migration. The new homepage and footer are complete for owner review; retire old commercial and case-study implementations only after checking all source, style, data, metadata, asset and URL dependencies. Map former paths to appropriate anchors, update internal consumers and sitemap together, retain useful tests and verified assets, and confirm redirects and 404 behavior. Preserve the dev-only workflow; no launch authorized.
+Chat 8 — SEO, performance, accessibility and security. Finalize the canonical metadata, Person schema, approved social image, font/image performance, accessibility and dependency audit; obtain approval for any dependency remediation that requires it. Retest redirects and asset inventory when changing metadata/assets.

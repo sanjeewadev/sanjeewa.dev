@@ -27,5 +27,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Content and asset checks
+        run: npm test
+
       - name: Production build
         run: npm run build
+
+      - name: Production route checks
+        run: npm run test:routes
