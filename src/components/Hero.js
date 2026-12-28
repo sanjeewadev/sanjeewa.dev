@@ -19,8 +19,8 @@ export default function Hero() {
           className="hero-portrait"
           src="/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp"
           alt="Portrait of Sanjeewa Vipula Kumara"
-          width={2268}
-          height={3024}
+          width={960}
+          height={1280}
           fetchPriority="high"
           decoding="async"
         />

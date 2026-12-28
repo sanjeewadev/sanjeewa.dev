@@ -1,4 +1,4 @@
-# Approved one-page portfolio redesign — nine chats
+# Approved one-page portfolio redesign — ten chats
 
 This plan supersedes the previous 19-chat homepage/multi-page roadmap. Implement sequentially on dev; no merge or production deployment without owner approval.
 
@@ -11,8 +11,9 @@ This plan supersedes the previous 19-chat homepage/multi-page roadmap. Implement
 | 5 | Knowledge and capabilities | Six clear disciplines, balanced copy, honest proficiency distinctions and evidence where relevant; avoid logo overload and skill percentages. |
 | 6 | Journey, studio and footer | Accurate education/training/independent experience, minimal studio link, direct email/social links, consistent anchors; no contact form or personal gallery placeholder. |
 | 7 | Codebase cleanup and route migration | Remove obsolete route implementations, components, styles, data, tests and assets only after dependency/reference checks; map legacy URLs, update dependent links and sitemap in the same coherent change; retain useful assets and checks. |
-| 8 | SEO, performance, accessibility and security | Final canonical metadata, Person structured data, valid social image, sitemap/robots, image/font optimization, verified redirects, fresh dependency audit and approved remediation. |
-| 9 | Final review and release readiness | Test full responsive layouts, keyboard/accessibility, links/redirects, content, lint/build and CI; tidy README and status, report remaining blockers and request launch approval separately. |
+| 8 | Motion polish | Restrained entrance and scroll motion, smooth native project expansion, reduced-motion support, no animation library or content redesign. |
+| 9 | SEO, performance, accessibility and security | Final canonical metadata, Person structured data, valid social image, sitemap/robots, image/font optimization, verified redirects, fresh dependency audit and approved remediation. |
+| 10 | Final review, approval and release | Test full responsive layouts, keyboard/accessibility, links/redirects, content, lint/build and CI; tidy README and status, report remaining blockers and request launch approval separately; merge, version and deploy only after explicit approval. |
 
 For each chat: read current project instructions, check branch/head, inspect affected references, implement only that phase, verify, commit to dev, verify the remote commit and update status/state. Leave production unchanged. Do not create a second implementation, unnecessary packages, duplicate components or speculative features. A phase can be marked complete only when its work and limitations are documented.
 

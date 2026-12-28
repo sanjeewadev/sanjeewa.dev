@@ -65,7 +65,7 @@ check("Journey distinguishes independent work, education and completed training"
 check("Every retained public asset is nonempty and referenced by the portfolio", () => {
   const expected = new Set([
     "/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp",
-    "/favicon.svg", "/site.webmanifest",
+    "/favicon.svg", "/site.webmanifest", "/og-image.jpg",
     ...projects.flatMap(project =>
       [project.cover, ...(project.screenshots ?? [])].filter(Boolean).map(image => image.src)
     ),
