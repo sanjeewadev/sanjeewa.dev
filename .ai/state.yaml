@@ -3,10 +3,10 @@ branch: dev
 plan: one_page_portfolio_v1
 legacy_baseline: efac662bbec44f82d3fbe49dd10c9d0d8afa8c0d
 redesign_baseline: ff9a9eac71f4881eff300b8e11fb805b598c9e08
-phase: selected_work
-completed_chat: 3
-next_chat: 4
-next_task: Selected Work and project showcases
+phase: knowledge_capabilities
+completed_chat: 4
+next_chat: 5
+next_task: Knowledge and capabilities
 content_scope_approved: true
 design_approved: false
 launch_approved: false

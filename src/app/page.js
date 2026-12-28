@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Projects from "@/components/Projects";
 import "@/styles/hero.css";
 import "@/styles/about.css";
-import "@/styles/personal-work.css";
+import "@/styles/projects.css";
 import "@/styles/personal-studio.css";
 import "@/styles/personal-beyond.css";
 import "@/styles/personal-invitation.css";
@@ -37,35 +38,7 @@ export default function Home() {
         <Hero />
         <About />
 
-        <section id="work" className="personal-work" aria-labelledby="personal-work-title">
-          <div className="container personal-work-inner">
-            <p className="personal-work-kicker">03 / Selected work</p>
-            <div className="personal-work-heading">
-              <h2 id="personal-work-title">Things I&apos;ve<br /><em>brought to life.</em></h2>
-              <p>A selection of projects, each with its own story.</p>
-            </div>
-            <div className="personal-work-grid">
-              {[
-                { number: "01", name: "ElinaPix", category: "Photography", location: "French Riviera", image: "/assets/Project/elinapix-photography-portfolio-website.webp", href: "/elinapix-case-study" },
-                { number: "02", name: "DJ Christerna", category: "Music", location: "Dubai", image: "/assets/Project/dj-christerna-dj-booking-website.webp", href: "/dj-christerna-case-study" },
-              ].map((project) => (
-                <Link key={project.number} href={project.href} className="personal-project">
-                  <div className="personal-project-top">
-                    <div className="personal-project-image"><img src={project.image} alt="" loading="lazy" decoding="async" /></div>
-                    <span className="personal-project-index">Project / {project.number}</span>
-                  </div>
-                  <div className="personal-project-bottom">
-                    <div>
-                      <h3>{project.name}</h3>
-                      <p>{project.category} · {project.location}</p>
-                    </div>
-                    <span className="personal-project-arrow" aria-hidden="true">↗</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Projects />
 
         <section id="studio" className="personal-studio" aria-labelledby="personal-studio-title">
           <div className="container studio-inner">

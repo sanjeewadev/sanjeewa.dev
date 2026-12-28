@@ -40,6 +40,19 @@ Verification on Chat 2 dev snapshot with Chat 3 changes:
 - Reviewed Hero and About screenshots at 375px and 1440px. About and navigation also work without JavaScript. Production smoke checks for legacy pages, sitemap/robots and templates redirect passed.
 - No dependency changes, security findings from Chat 1 still open. Owner visual review and final end-to-end accessibility/launch checks remain pending.
 
+## Chat 4 — Selected Work complete
+
+Replaced the old two-card work section with a responsive project list on the homepage and native inline expandable details. Added five factual projects: J.GLOW Makeup, SmartONE, ElinaPix, DJ Christerna and FixMate. Each distinguishes client, independent or academic work and describes actual contributions. The existing ElinaPix and DJ Christerna previews, screenshots and published client quotes are reused; the other three projects are text-only until the owner supplies approved public screenshots. No private checkout/admin images, artificial metrics, invented screenshots or fabricated employment. Links to the three existing client websites are included; live external site availability has not been tested in this phase.
+
+Project data lives in src/data/projects.js; Projects.js renders the full section with scoped projects.css. Removed the replaced personal-work.css after checking references. No new assets, dependencies or client-side interaction scripts. Legacy case-study routes and other content remain until Chat 7.
+
+Verification on the exact Chat 3 dev snapshot with Chat 4 changes:
+- Local lint, production build and 14 regression checks passed (11 existing and 3 new project checks); existing module-type warning remains.
+- Chromium tests at 320, 375, 768, 1024, 1440 and 1920px passed for rendering, image dimensions and loading, collapsed/expanded layout without horizontal overflow, 44px summary targets and keyboard Enter/Space toggling. No page errors.
+- Reviewed collapsed and expanded screenshots at 375 and 1440px. Native details and the project website link also work with JavaScript disabled.
+- 11 production smoke checks passed, including legacy routes, sitemap/robots and templates redirect.
+- Dependency findings remain open for Chat 8 and owner visual review remains pending. No launch authorized.
+
 ## Next
 
-Chat 4 — Selected Work and project showcases. Preserve true ElinaPix and DJ Christerna content, add factual J.GLOW Makeup and SmartONE entries (plus FixMate if suitable), use approved genuine project screenshots where present and inline expandable details. Never fabricate project images or achievements. No launch authorized.
+Chat 5 — Knowledge and capabilities. Present six clear disciplines with honest proficiency distinctions and relevant evidence; keep the section concise and avoid logo overload or skill percentages.

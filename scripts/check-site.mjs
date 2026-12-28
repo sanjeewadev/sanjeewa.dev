@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
+import { projects } from "../src/data/projects.js";
 import { industries, findIndustry, getIndustryTemplates } from "../src/data/industries.js";
 import { templates, findTemplate } from "../src/data/templates.js";
 import { websitePackages, pricingAnswer, findWebsitePackage } from "../src/data/websitePackages.js";
@@ -87,5 +89,29 @@ check("Unknown maintenance plan is not reflected in the message", () => {
   const result = inquiry([["service","maintenance"],["care","arbitrary value"]]);
   assert.equal(result.service, "Website Maintenance");
   assert.ok(!result.message.includes("arbitrary value"));
+});
+check("Portfolio projects have stable unique anchors and complete descriptions", () => {
+  assert.deepEqual(ids(projects, "id"), [
+    "project-jglow", "project-smartone", "project-elinapix",
+    "project-dj-christerna", "project-fixmate",
+  ]);
+  for (const project of projects) {
+    assert.ok(project.name && project.context && project.summary);
+    assert.ok(project.contributions.length >= 2);
+  }
+});
+check("Project screenshots refer to existing public assets with accessible descriptions", () => {
+  for (const project of projects) {
+    for (const image of [project.cover, ...(project.screenshots ?? [])].filter(Boolean)) {
+      assert.ok(image.src.startsWith("/assets/"));
+      assert.ok(image.alt && image.width > 0 && image.height > 0);
+      assert.ok(statSync(new URL("../public" + image.src, import.meta.url)).size > 0);
+    }
+  }
+});
+check("Project links use HTTPS and only published websites", () => {
+  assert.deepEqual(projects.flatMap((project) => project.website ? [project.website] : []), [
+    "https://jglowmakeup.com", "https://elinapix.com", "https://djchristerna.com/",
+  ]);
 });
 console.log(`${passed} site regression checks passed.`);
