@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import { projects } from "../src/data/projects.js";
+import { capabilities } from "../src/data/capabilities.js";
 import { industries, findIndustry, getIndustryTemplates } from "../src/data/industries.js";
 import { templates, findTemplate } from "../src/data/templates.js";
 import { websitePackages, pricingAnswer, findWebsitePackage } from "../src/data/websitePackages.js";
@@ -113,5 +114,16 @@ check("Project links use HTTPS and only published websites", () => {
   assert.deepEqual(projects.flatMap((project) => project.website ? [project.website] : []), [
     "https://jglowmakeup.com", "https://elinapix.com", "https://djchristerna.com/",
   ]);
+});
+check("Knowledge covers all six agreed disciplines with concise descriptions", () => {
+  assert.deepEqual(ids(capabilities, "id"), [
+    "software-web", "databases-business-systems", "cloud-infrastructure",
+    "delivery-testing", "business-project-analysis", "it-troubleshooting",
+  ]);
+  assert.equal(new Set(ids(capabilities, "title")).size, capabilities.length);
+  for (const area of capabilities) {
+    assert.ok(area.title && area.description.trim());
+    assert.ok(area.description.length <= 350);
+  }
 });
 console.log(`${passed} site regression checks passed.`);

@@ -1,9 +1,10 @@
 const links = [
   { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
+  { href: "/#knowledge", label: "Knowledge" },
 ];
 
-// Add Knowledge and Journey when their sections are available.
+// Add Journey when its section is available.
 export default function Nav() {
   return (
     <header className="main-nav">

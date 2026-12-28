@@ -53,6 +53,19 @@ Verification on the exact Chat 3 dev snapshot with Chat 4 changes:
 - 11 production smoke checks passed, including legacy routes, sitemap/robots and templates redirect.
 - Dependency findings remain open for Chat 8 and owner visual review remains pending. No launch authorized.
 
+## Chat 5 — Knowledge and capabilities complete
+
+Added the Knowledge section after Selected Work, with six concise disciplines: software and web development, databases and business systems, cloud and infrastructure, software delivery and testing, business and project analysis, and IT and technical support. Content is grounded in the owner's CVs and client/independent work. Practical experience is separated from familiarity with MongoDB and Supabase, foundational Linux/AWS knowledge, basic CI/CD and studied project/business analysis concepts. No invented certifications, employment, skill ratings or new screenshots.
+
+The section uses capabilities.js, a simple server-rendered Knowledge component, and scoped knowledge.css. Two-column editorial layout on wider screens, one column at 800px and below. No new client scripts, assets or dependencies. Added the real Knowledge anchor to the existing shared navigation; Journey is deferred to Chat 6. Other content and legacy routes remain unchanged.
+
+Verification on the exact Chat 4 dev snapshot with Chat 5 changes:
+- Chat 4 exact-commit Next.js CI subsequently passed.
+- Local lint, production build and all 15 regression checks passed (14 existing and one new disciplines check); pre-existing module-type warning remains.
+- Chromium checks at 320, 375, 768, 1024, 1440 and 1920px passed: all six disciplines, heading hierarchy, two-column/stacked layout, responsive navigation, keyboard activation of Knowledge, 44px navigation target and no horizontal overflow or page errors. Reviewed 375px and 1440px screenshots.
+- Knowledge navigation from a legacy route and all six areas work with JavaScript disabled. 13 production HTTP smoke checks passed, including legacy pages, robots/sitemap and templates redirect.
+- No dependency changes; earlier security findings remain for Chat 8. Owner visual and final accessibility review remain pending. No launch authorized.
+
 ## Next
 
-Chat 5 — Knowledge and capabilities. Present six clear disciplines with honest proficiency distinctions and relevant evidence; keep the section concise and avoid logo overload or skill percentages.
+Chat 6 — Journey, studio and footer. Use verified education/training and independent project experience, minimal studio introduction and external link, direct email/profile links, and Journey navigation. Remove transitional Beyond and Invitation content and update homepage/footer contact links without retiring legacy routes until Chat 7.

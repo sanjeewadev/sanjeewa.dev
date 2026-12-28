@@ -2,9 +2,11 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
+import Knowledge from "@/components/Knowledge";
 import "@/styles/hero.css";
 import "@/styles/about.css";
 import "@/styles/projects.css";
+import "@/styles/knowledge.css";
 import "@/styles/personal-studio.css";
 import "@/styles/personal-beyond.css";
 import "@/styles/personal-invitation.css";
@@ -39,6 +41,7 @@ export default function Home() {
         <About />
 
         <Projects />
+        <Knowledge />
 
         <section id="studio" className="personal-studio" aria-labelledby="personal-studio-title">
           <div className="container studio-inner">
