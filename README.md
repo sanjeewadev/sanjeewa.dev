@@ -1,4 +1,4 @@
-# sanjeewa.dev
+# sanjeewa.dev — v1.0.0
 
 Personal portfolio of Sanjeewa Vipula Kumara. A single-page portfolio, separate from Clever Fennec Studio.
 
@@ -35,4 +35,8 @@ The original portrait and project previews are WebP; detail screenshots retain t
 
 ## Development workflow
 
-Work on dev. The approved roadmap, project rules and current progress are in [.ai/](.ai/). Main and production remain unchanged until the owner explicitly approves release.
+Work on `dev`. The approved roadmap, project rules and current progress are in [.ai/](.ai/). Only promote a reviewed, passing commit to `main` with owner approval. Production is hosted on Netlify; keep its build settings unchanged. Confirm the deployed home, project anchors, metadata, old-route redirects and 404 after publishing.
+
+## Releases
+
+Version numbers are maintained in `package.json` and `package-lock.json`. Tag the exact released commit (for example `v1.0.0`) and publish GitHub release notes. The original commercial site remains available in Git history for rollback. Do not force-push either branch.
