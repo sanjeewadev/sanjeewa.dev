@@ -36,6 +36,15 @@ try {
   }
   assert.equal(home?.status, 200);
   const html = await home.text();
+  assert.ok(html.includes('rel="canonical" href="https://sanjeewa.dev"'));
+  assert.ok(html.includes('content="https://sanjeewa.dev/og-image.jpg"'));
+  assert.ok(html.includes('content="summary_large_image"'));
+  assert.ok(!html.includes("fonts.googleapis.com"));
+  assert.equal(home.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(home.headers.get("x-frame-options"), "DENY");
+  assert.equal(home.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.equal(home.headers.get("x-powered-by"), null);
+  console.log("PASS canonical, social metadata, local fonts and response headers");
   for (const anchor of ["about", "work", "knowledge", "journey", "studio", "contact", ...projects.map(project => project.id)]) {
     assert.ok(html.includes(`id="${anchor}"`), anchor);
   }
@@ -72,7 +81,7 @@ try {
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200);
   assert.ok((await robots.text()).includes("https://sanjeewa.dev/sitemap.xml"));
-  for (const path of ["/favicon.svg", "/site.webmanifest", ...projects.flatMap(project => [project.cover, ...(project.screenshots ?? [])].filter(Boolean).map(image => image.src))]) {
+  for (const path of ["/favicon.svg", "/site.webmanifest", "/og-image.jpg", "/assets/me/sanjeewa-vipula-kumara-freelance-web-developer.webp", ...projects.flatMap(project => [project.cover, ...(project.screenshots ?? [])].filter(Boolean).map(image => image.src))]) {
     const asset = await request(path);
     assert.equal(asset.status, 200, path);
     assert.ok((await asset.arrayBuffer()).byteLength > 0, path);

@@ -7,7 +7,7 @@
   --olive: #3D6856;
   --paper-divider: #D8D7D1;
   --paper-stone: #EDEBE5;
-  --font-personal-heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-personal-heading: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --portfolio-width: 1360px;
   --page-gutter: clamp(20px, 5vw, 72px);

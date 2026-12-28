@@ -1,0 +1,38 @@
+/* Calm, short motion. The default state is always visible. */
+@keyframes portfolio-enter {
+  from { opacity: 0.72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy,
+  .motion-enter {
+    animation: portfolio-enter 420ms ease-out both;
+  }
+
+  .hero-portrait {
+    animation: portfolio-enter 480ms ease-out both;
+  }
+
+  a, .project-details summary {
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  /* Native details retain their normal functionality in older browsers. */
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    .project-details { interpolate-size: allow-keywords; }
+
+    .project-details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 260ms ease, opacity 200ms ease,
+        content-visibility 260ms allow-discrete;
+    }
+
+    .project-details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

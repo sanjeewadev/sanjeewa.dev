@@ -1,7 +1,7 @@
 # Working rules
 
 - Work directly on dev only; never change main, merge, publish a release or deploy without explicit owner approval. Never force-push or overwrite concurrent changes.
-- Owner selected GPT-6.2 Sol Medium for the nine-chat portfolio redesign. The prior Instant preference and 19-chat split are superseded.
+- Owner selected GPT-6.2 Sol Medium for the ten-chat portfolio redesign. The prior Instant preference and 19-chat split are superseded.
 - At the start of each task, read .ai/project.md, .ai/roadmap.md, .ai/rules.md, .ai/status.md, .ai/state.yaml and relevant design/audit notes. Keep the plan and status/state synchronized after each phase.
 - Keep changes scoped. Confirm visual direction using the owner's references before implementation; do not clone reference sites. Prefer a simple, native, accessible solution. Avoid unnecessary abstractions, unused imports, duplicate CSS, decorative copy and extra dependencies.
 - Keep existing Next.js App Router, JavaScript and CSS. The owner previously waived the generated AGENTS.md documentation prerequisite; leave that file alone unless requested. Read version-specific documentation when available.

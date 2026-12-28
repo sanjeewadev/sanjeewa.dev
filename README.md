@@ -18,15 +18,20 @@ Open http://localhost:3000.
 ## Checks
 
 ```bash
+npm audit --audit-level=high
 npm run lint
 npm test
 npm run build
 npm run test:routes
 ```
 
-The checks cover portfolio content, retained assets, legacy redirects, the sitemap and 404 responses. The route check starts and stops a local production server after the build.
+The checks cover portfolio content, retained assets, canonical and social metadata, basic response headers, legacy redirects, the sitemap and 404 responses. The route check starts and stops a local production server after the build.
 
 The only content page is `/`. Former commercial and case-study URLs redirect to relevant sections; unknown URLs return 404.
+
+## Design and assets
+
+The original portrait and project previews are WebP; detail screenshots retain their full resolution. Inter is self-hosted as a Latin variable WOFF2 in `src/app/fonts/` (SIL Open Font License included). The 1200×630 `public/og-image.jpg` uses the existing portrait. Motion is CSS and one small intersection observer, with no animation library and a reduced-motion fallback.
 
 ## Development workflow
 

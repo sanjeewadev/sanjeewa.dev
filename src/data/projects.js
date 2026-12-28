@@ -40,8 +40,8 @@ export const projects = [
     cover: {
       src: "/assets/Project/elinapix-photography-portfolio-website.webp",
       alt: "ElinaPix photography portfolio website preview",
-      width: 2048,
-      height: 1534,
+      width: 768,
+      height: 575,
     },
     screenshots: [
       {
@@ -77,8 +77,8 @@ export const projects = [
     cover: {
       src: "/assets/Project/dj-christerna-dj-booking-website.webp",
       alt: "DJ Christerna booking website preview",
-      width: 2048,
-      height: 1534,
+      width: 768,
+      height: 575,
     },
     screenshots: [
       {
